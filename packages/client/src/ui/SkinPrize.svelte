@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { getSkin, setCompletedBy, wornSet } from '@mathgame/engine';
+	import { getSkin, powersOfSkin, setCompletedBy, wornSet } from '@mathgame/engine';
 	import { t } from '../copy';
 	import { game } from '../state/game.svelte';
 	import { skinPictures } from '../state/wardrobe.svelte';
@@ -8,7 +8,7 @@
 	/**
 	 * A skin just won ([[UI_SPEC]] § Doctor, "The Christmas calendar", and §
 	 * Explore mode, "A skin won"): its picture on a disc in its rarity's colour,
-	 * its name and rarity, and that the kid wears it now, or that it was
+	 * its name and rarity, what it does (`powersOfSkin`, the few that do anything), and that the kid wears it now, or that it was
 	 * a set's last piece and they wear the whole set. What every card that
 	 * gives a skin shows; the card round it, its Thank you! and the fanfare are
 	 * the card's own. Its picture is drawn by `main.ts` while a card asks.
@@ -42,6 +42,9 @@
 					})
 				: t('skins.wornNow')}
 		</div>
+		{#each powersOfSkin(skin) as power (power.id)}
+			<div class="detail">{t(`skins.powers.${power.id}`)}</div>
+		{/each}
 	</div>
 </div>
 

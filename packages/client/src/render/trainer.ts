@@ -144,9 +144,8 @@ export function trainerPose(
 	// In the air at an even pace too: easing each tile makes a fast flight shudder.
 	const ground = trainerStep(world, from, to, progress, boatOwned, calm, ride, glide || up > 0);
 	if (up === 0) return ground;
-	const t = progress * progress * (3 - 2 * progress);
 	const topAt = (p: GridPos) => groundTop(tileIn(world, p.x, p.y));
-	const air = topAt(from) + (topAt(to) - topAt(from)) * t + CRUISE_HEIGHT;
+	const air = topAt(from) + (topAt(to) - topAt(from)) * progress + CRUISE_HEIGHT;
 	return {
 		x: ground.x,
 		y: ground.y + (air - ground.y) * up,

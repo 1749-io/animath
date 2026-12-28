@@ -167,6 +167,9 @@
 						</span>
 					{/each}
 				</div>
+				{#each lit.have.flatMap(powersOfSkin) as power (power.id)}
+					<div class="goal">{t(`skins.powers.${power.id}`)}</div>
+				{/each}
 				{#if left > 0}
 					<div class="line">
 						{t('skins.sets.pieces', { count: lit.have.length, total: lit.set.pieces.length })}

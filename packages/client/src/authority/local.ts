@@ -1393,6 +1393,8 @@ export class LocalAuthority implements Authority {
 	 * jetpack), on the step's own stream, so a flight replays from its steps.
 	 */
 	private skyRoll(flight: Flight, pos: GridPos, steps: number): AnimalInstance | null {
+		// Never worked out where the answer is always no: a save in the air asks for every tile left.
+		if (flight.traits.birdNotice === 0) return null;
 		const lead = this.party[leadIndex(this.party, 'air')];
 		if (!lead) return null;
 		const rng = new Rng(hashInts(this.seed, SKY_SALT, steps));

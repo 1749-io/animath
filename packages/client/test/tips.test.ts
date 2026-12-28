@@ -44,6 +44,7 @@ const BLANK: TipContext = {
 	land: 'nordland',
 	items: [],
 	skins: [],
+	outfit: {},
 	party: [],
 	caught: [],
 	told: [],
@@ -81,6 +82,7 @@ function anyContext(rng: Rng): TipContext {
 		land,
 		items: ITEM_IDS.filter(() => rng.chance(0.3)),
 		skins: rng.chance(0.5) ? ['jetpack', 'crown'] : ['crown'],
+		outfit: rng.chance(0.3) ? { back: 'jetpack' } : {},
 		party: Array.from({ length: rng.int(0, 4) }, () => rng.pick(SPECIES)),
 		caught: rng.chance(0.3) ? [...getLand(land).species] : SPECIES.filter(() => rng.chance(0.5)),
 		told: SPECIES.filter(() => rng.chance(0.03)),
@@ -189,6 +191,13 @@ describe('the tips', () => {
 		}
 		expect(problems.slice(0, 5)).toEqual([]);
 		expect(problems.length).toBe(0);
+	});
+
+	it('no longer says a bird may follow while the jetpack keeps them away', () => {
+		const flyer = { items: ['glider'], party: ['robin'], skins: ['jetpack'] };
+		expect(fitting(at(flyer))).toContain('birds');
+		expect(fitting(at({ ...flyer, outfit: { back: 'jetpack' } }))).not.toContain('birds');
+		expect(fitting(at({ ...flyer, outfit: { back: 'jetpack' } }))).toContain('jet');
 	});
 
 	it('keeps to each condition', () => {

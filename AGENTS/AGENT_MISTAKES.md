@@ -692,3 +692,14 @@ To become `[learned]`: a line in [[DEVELOPMENT]] § Testing ideology: a list the
 - **An agent's trial edit seen by the reviewer**: constants changed for a measurement were in the worktree while the cold review read it. Try things out after the review, or in a copy.
 
 To become `[learned]`: in [[DEVELOPMENT]] § Testing ideology, that a client test projecting through a scene's camera calls `camera.updateMatrixWorld()` first, and that a new layout test is run once with its cause put back before it is believed.
+
+### 2026-12-28 — PR #294 (the jetpack flies fast) — a speed turned up past what the code around it assumed `[not codified]`
+
+Flying three times as fast broke four things that only worked at the old speed, each found by a test at the real rates, a measured card or the cold review:
+
+- A page says where it is at most every 100 ms, so a fast flight skips tiles, and the other players drew each jump as a poof. Fixed: every tile between is flown.
+- Each tile eased in and out, and what was left of a frame at a tile's end was thrown away: unseen at 0.15 s a tile, a shudder at 0.05. Fixed: an even pace in the air, and the rest of the frame carried on.
+- **A new line pushed a button off a phone's card**, which was already too tall for some skins. Fixed, and measured at 667×375.
+- **A rule changed by what is worn, told only where it is chosen** (cold review): a won skin is put on at once, so a kid stopped meeting birds with nothing on the prize card saying why, and a tip still promised them. Fixed: the prize card and the set's card say what the skin does, and the tip asks the same `traitsOf`.
+
+To become `[learned]`: in [[DEVELOPMENT]] § Testing ideology, that a changed speed is tested with messages at `MIN_GAP_MS` and at a low frame rate.

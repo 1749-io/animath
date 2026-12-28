@@ -8,7 +8,7 @@ import { readOutfit, type Outfit } from './catalog.js';
  * To give a skin a power, add a row to `SKIN_POWERS`. To let powers change
  * something new, add a trait to `Traits` and `NO_POWERS`, and have the one rule
  * it changes read it from `traitsOf`. No rule ever asks for a skin by name, so
- * two powers over one trait add up by themselves. The words are the copy files'
+ * two powers over one trait work together by themselves (their factors multiply). The words are the copy files'
  * (`skins.powers.<id>`), what shows and sounds is the client's
  * (`render/power-looks.ts`).
  */
