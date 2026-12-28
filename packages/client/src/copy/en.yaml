@@ -4312,6 +4312,9 @@ skins:
     rare: Rare
     epic: Epic
     legendary: Legendary
+  # On a skin's card, for the few skins that do something while worn: what it does.
+  powers:
+    jet: Super fast with the paraglider, and no bird can catch you!
   # The lit skin's card: wearing it, and the button that puts it on or takes it off.
   wearing: You are wearing this skin!
   putOn: Put on
@@ -4526,6 +4529,8 @@ tips:
     gliderChop: Got the axe too? Fly onto a tree, and you chop it as you come down!
     # With the paraglider and a bird in the team.
     birds: With a bird in your team, a wild bird may follow you when you fly. A battle in the air!
+    # With the paraglider, and the jetpack won.
+    jet: Put your jetpack on and fly! You go super fast, and no bird can catch you.
     # With the harness.
     harness: With the harness you can ride a red deer, a wolf or a bear. Make one your active animal!
     # The Arctic only.

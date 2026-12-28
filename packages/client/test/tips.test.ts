@@ -43,6 +43,7 @@ const MAX_TIP_LENGTH = 90;
 const BLANK: TipContext = {
 	land: 'nordland',
 	items: [],
+	skins: [],
 	party: [],
 	caught: [],
 	told: [],
@@ -79,6 +80,7 @@ function anyContext(rng: Rng): TipContext {
 	return {
 		land,
 		items: ITEM_IDS.filter(() => rng.chance(0.3)),
+		skins: rng.chance(0.5) ? ['jetpack', 'crown'] : ['crown'],
 		party: Array.from({ length: rng.int(0, 4) }, () => rng.pick(SPECIES)),
 		caught: rng.chance(0.3) ? [...getLand(land).species] : SPECIES.filter(() => rng.chance(0.5)),
 		told: SPECIES.filter(() => rng.chance(0.03)),
@@ -219,6 +221,10 @@ describe('the tips', () => {
 			birds: [
 				{ items: ['glider'], party: ['squirrel', 'robin'] },
 				{ items: ['glider'], party: ['squirrel', 'fox'] }
+			],
+			jet: [
+				{ items: ['glider'], skins: ['jetpack'] },
+				{ items: ['boat'], skins: ['jetpack'] }
 			],
 			harness: [{ items: ['harness'] }, { items: ['glider'] }],
 			slide: [{ land: 'arctic' }, { land: 'nordland' }],

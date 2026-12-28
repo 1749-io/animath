@@ -140,8 +140,9 @@ export function trainerPose(
 	ride = 0,
 	glide = false
 ): { x: number; y: number; z: number; afloat: number } {
-	const ground = trainerStep(world, from, to, progress, boatOwned, calm, ride, glide);
 	const up = Math.min(1, Math.max(0, lift));
+	// In the air at an even pace too: easing each tile makes a fast flight shudder.
+	const ground = trainerStep(world, from, to, progress, boatOwned, calm, ride, glide || up > 0);
 	if (up === 0) return ground;
 	const t = progress * progress * (3 - 2 * progress);
 	const topAt = (p: GridPos) => groundTop(tileIn(world, p.x, p.y));

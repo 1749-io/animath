@@ -3763,6 +3763,8 @@ skins:
     rare: Sjælden
     epic: Episk
     legendary: Legendarisk
+  powers:
+    jet: Superhurtig med paraglideren! Ingen fugl kan indhente dig!
   wearing: Du har det her skin på!
   putOn: Tag på
   takeOff: Tag af
@@ -3937,6 +3939,7 @@ tips:
       touch: Hold Flyv nede for at flyve. Løft fingeren, så lander du på ringen!
     gliderChop: Har du også en økse? Flyv ned på et træ, så fælder du det, når du lander!
     birds: Med en fugl på holdet kan en vild fugl følge efter dig, når du flyver. Kamp i luften!
+    jet: Tag din jetpack på og flyv! Du er superhurtig. Ingen fugl kan indhente dig.
     harness: Med seletøjet kan du ride på en kronhjort, en ulv eller en bjørn, når den er aktiv!
     slide: Isen er glat! På isen glider du, indtil noget stopper dig.
     fishing: Knus en isblok på isen med din ishakke, så får du et nyt hul at fiske i!

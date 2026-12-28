@@ -16,6 +16,7 @@ import type { SkinSource } from './skins/give.js';
 import type { ChunkRef } from './world/edits.js';
 import type { ChestRef } from './chests/marks.js';
 import type { ChestEvent, ChestIntent, ChestState } from './chests/visit.js';
+import type { Traits } from './skins/powers.js';
 import type { TakeOffRejection } from './world/flight.js';
 import type { ClearableKind, Direction, GridPos } from './world/types.js';
 import type { TravelRejection } from './world/worlds.js';
@@ -577,9 +578,17 @@ export type GameEvent =
 	/**
 	 * `take-off`: the player is up in the air over `from`, gliding `dir` (the
 	 * way they face), and will come down at most `reach` tiles out. Nothing
-	 * but `glide` and `land` is taken until `landed`.
+	 * but `glide` and `land` is taken until `landed`. `traits`: what the skin
+	 * powers worn now change for the whole flight (its pace, for the screen).
 	 */
-	| { type: 'took-off'; playerId: string; from: GridPos; dir: Direction; reach: number }
+	| {
+			type: 'took-off';
+			playerId: string;
+			from: GridPos;
+			dir: Direction;
+			reach: number;
+			traits: Traits;
+	  }
 	/** `take-off` was refused, and nothing changed: why, as a code the client words kindly. */
 	| { type: 'take-off-refused'; playerId: string; reason: TakeOffRejection }
 	/**

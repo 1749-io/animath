@@ -23,6 +23,8 @@ export interface TipContext {
 	land: LandId;
 	/** The tools owned in this land (`game.items`). */
 	items: readonly string[];
+	/** The skins won. */
+	skins: readonly string[];
 	/** The team in this land, a species id per animal. */
 	party: readonly string[];
 	/** The animal book's kinds caught and told about by the druid, in every land. */
@@ -92,6 +94,10 @@ export const TIPS: readonly Tip[] = [
 	{
 		id: 'birds',
 		when: (c) => owns(c, 'glider') && c.party.some((id) => canFightIn(id, 'air'))
+	},
+	{
+		id: 'jet',
+		when: (c) => owns(c, 'glider') && c.skins.includes('jetpack')
 	},
 	{ id: 'harness', when: (c) => owns(c, 'harness') },
 	{ id: 'slide', when: (c) => c.land === 'arctic' },
@@ -182,6 +188,7 @@ export function tipContext(): TipContext {
 	return {
 		land: game.land,
 		items: game.items,
+		skins: game.skins,
 		party: game.party.map((animal) => animal.speciesId),
 		caught: game.caught,
 		told: game.told,

@@ -238,6 +238,17 @@ export {
 	type SkinSet
 } from './skins/sets.js';
 export { giveSkin, type SkinSource, type Wardrobe } from './skins/give.js';
+export {
+	NO_POWERS,
+	SKIN_POWERS,
+	activePowers,
+	combineTraits,
+	powersOfSkin,
+	traitsOf,
+	type SkinPower,
+	type Traits,
+	type Wearer
+} from './skins/powers.js';
 export type { MeetingPlaces } from './doctor/reveal.js';
 export {
 	QUEST_ANSWERS,

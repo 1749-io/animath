@@ -2,6 +2,7 @@ import {
 	RARITIES,
 	SKINS,
 	SKIN_IDS,
+	SKIN_POWERS,
 	SKIN_SETS,
 	SKIN_SLOTS,
 	putOnSet,
@@ -13,6 +14,7 @@ import { COPY, LANGUAGES } from '../src/copy/languages';
 import { flatten } from '../src/copy/translate';
 import { buildPlayerMesh, disposeFigure } from '../src/render/animals';
 import { PLAYER_LOOK } from '../src/render/palette';
+import { POWER_LOOKS, airEffect, takeOffCues } from '../src/render/power-looks';
 import { BURST_SECONDS, SET_EFFECTS, SetAura } from '../src/render/set-effects';
 import { DRAWN_SKINS, HEAD_HEIGHT, outfitKey, tagHeight } from '../src/render/skins';
 import {
@@ -54,6 +56,7 @@ describe('the skins on the trainer', () => {
 			for (const slot of SKIN_SLOTS) need(`skins.slots.${slot}`);
 			for (const rarity of RARITIES) need(`skins.rarity.${rarity}`);
 			for (const set of SKIN_SETS) need(`skins.sets.names.${set.id}`);
+			for (const power of SKIN_POWERS) need(`skins.powers.${power.id}`);
 			for (const key of copy.keys()) {
 				const set = /^skins\.sets\.names\.(.+)$/.exec(key)?.[1];
 				if (set !== undefined && !SKIN_SETS.some((s) => s.id === set))
@@ -216,6 +219,36 @@ describe('the effect of a whole set', () => {
 		aura.wear({ hat: 'space-helmet' }, true);
 		expect([aura.set, matrices(figure), figure.children[0]]).toEqual([null, null, rig]);
 		disposeFigure(figure);
+	});
+
+	it('gives way to the effect of a skin power at work, and comes back after it', () => {
+		const { figure, aura } = dressed('knight');
+		aura.show('space');
+		expect([aura.set, figure.children.length]).toEqual(['space', 2]);
+		aura.show(null);
+		expect([aura.set, figure.children.length]).toEqual(['knight', 2]);
+		// Taken off in the air: nothing is left once the power is over.
+		aura.show('space');
+		aura.wear({}, false);
+		expect(aura.set).toBe('space');
+		aura.show(null);
+		expect([aura.set, figure.children.length]).toEqual([null, 1]);
+		disposeFigure(figure);
+	});
+
+	it('a skin power shows an effect there is, only with its skin on and its tool owned', () => {
+		for (const [id, look] of Object.entries(POWER_LOOKS)) {
+			expect(
+				SKIN_POWERS.some((p) => p.id === id),
+				id
+			).toBe(true);
+			if (look.inTheAir) expect(SET_EFFECTS[look.inTheAir], id).toBeDefined();
+		}
+		const outfit = { back: 'jetpack' };
+		expect(airEffect({ outfit, items: ['glider'] })).toBe('space');
+		expect(takeOffCues({ outfit, items: ['glider'] })).toEqual(['jet']);
+		expect(airEffect({ outfit, items: [] })).toBeNull();
+		expect(airEffect({ outfit: { back: 'red-cape' }, items: ['glider'] })).toBeNull();
 	});
 
 	it('keeps its opening burst while something covers the world, then plays it, and a friend’s opens with none', () => {
