@@ -1,5 +1,12 @@
 <script lang="ts">
-	import { festivalUp, getSkin, setOfSkin, SKIN_SLOTS, wornSet } from '@mathgame/engine';
+	import {
+		festivalUp,
+		getSkin,
+		powersOfSkin,
+		setOfSkin,
+		SKIN_SLOTS,
+		wornSet
+	} from '@mathgame/engine';
 	import { MediaQuery } from 'svelte/reactivity';
 	import { localDay } from '../badges/day';
 	import { t } from '../copy';
@@ -24,7 +31,8 @@
 	 * colour, a tick on the ones worn, and before them the sets the kid has a
 	 * piece of (`startedSets`), each the trainer in the pieces won with how
 	 * many of them there are; on the right the lit one's card: its
-	 * picture big, its name, its rarity, and a button that puts it on, or
+	 * picture big, its name, its rarity, what it does (`powersOfSkin`, the few
+	 * that do anything), and a button that puts it on, or
 	 * takes it off while it is worn. A set's card shows its pieces, a "?" for
 	 * each still to win, and once all are won one button for the whole set.
 	 * With none won yet, the page says how to
@@ -159,6 +167,9 @@
 						</span>
 					{/each}
 				</div>
+				{#each lit.have.flatMap(powersOfSkin) as power (power.id)}
+					<div class="goal">{t(`skins.powers.${power.id}`)}</div>
+				{/each}
 				{#if left > 0}
 					<div class="line">
 						{t('skins.sets.pieces', { count: lit.have.length, total: lit.set.pieces.length })}
@@ -166,11 +177,18 @@
 					<div class="goal">{t('skins.sets.missing', { count: left })}</div>{/if}
 			{:else}
 				{@const picture = skinPictures.pictures[lit.id]}
-				<span class="disc big {rarityOf(lit.id)}">
-					{#if picture}<img src={picture} alt="" draggable="false" />{/if}
-				</span>
-				<div class="name">{t(`skins.names.${lit.id}`)}</div>
-				<div class="rarity {rarityOf(lit.id)}">{t(`skins.rarity.${rarityOf(lit.id)}`)}</div>
+				<div class="head">
+					<span class="disc big {rarityOf(lit.id)}">
+						{#if picture}<img src={picture} alt="" draggable="false" />{/if}
+					</span>
+					<div class="title">
+						<div class="name">{t(`skins.names.${lit.id}`)}</div>
+						<div class="rarity {rarityOf(lit.id)}">{t(`skins.rarity.${rarityOf(lit.id)}`)}</div>
+					</div>
+				</div>
+				{#each powersOfSkin(lit.id) as power (power.id)}
+					<div class="goal">{t(`skins.powers.${power.id}`)}</div>
+				{/each}
 				{#if partOf}
 					<div class="line">
 						{t(`skins.sets.names.${partOf.set.id}`)}: {t('skins.sets.pieces', {
@@ -180,7 +198,8 @@
 					</div>
 				{/if}
 			{/if}
-			{#if worn}
+			<!-- On a phone the tick on the skin and the button say it, and the button must fit. -->
+			{#if worn && !(short.current && lit.kind === 'skin')}
 				<div class="status">
 					<Tick size={24} />{lit.kind === 'set' ? t('skins.sets.wearing') : t('skins.wearing')}
 				</div>
@@ -359,6 +378,14 @@
 		align-self: start;
 		max-height: 100%;
 	}
+	/* A skin's picture over its name and rarity; beside them on a phone (below). */
+	.head,
+	.title {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 8px;
+	}
 	.name {
 		font-weight: 800;
 		font-size: 24px;
@@ -468,6 +495,17 @@
 		.card {
 			gap: 4px;
 			padding: 8px 12px 10px;
+		}
+		.head {
+			flex-direction: row;
+			gap: 10px;
+		}
+		.head .disc.big {
+			width: 56px;
+			height: 56px;
+		}
+		.title {
+			gap: 2px;
 		}
 		.name {
 			font-size: 20px;

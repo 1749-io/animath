@@ -3227,7 +3227,12 @@ describe('LocalAuthority: birds in the air (#91)', () => {
 	const REACH = 17;
 
 	/** A game in World 1 at the start, facing up over the lake, with the glider, `team` and `steps` taken. */
-	function flyer(team: AnimalInstance[], steps = 0, items: string[] = []): Session {
+	function flyer(
+		team: AnimalInstance[],
+		steps = 0,
+		items: string[] = [],
+		outfit: Record<string, string> = {}
+	): Session {
 		const authority = new LocalAuthority();
 		const events: GameEvent[] = [];
 		authority.subscribe(rulesOf(events));
@@ -3238,6 +3243,7 @@ describe('LocalAuthority: birds in the air (#91)', () => {
 				facing: 'up',
 				steps,
 				items: ['glider', ...items],
+				outfit,
 				party: team
 			}
 		});
@@ -3303,6 +3309,20 @@ describe('LocalAuthority: birds in the air (#91)', () => {
 		// 1 − 0.95^17 = 58% of seventeen-tile flights meet a bird.
 		expect(noticed / flights).toBeGreaterThan(0.45);
 		expect(noticed / flights).toBeLessThan(0.7);
+	});
+
+	it('with the jetpack on no bird ever notices, held to the reach, let go early or saved in the air', () => {
+		const jet = { back: 'jetpack' };
+		for (let steps = 0; steps < 160 * REACH; steps += REACH) {
+			const s = flyer(team(), steps, [], jet);
+			dispatchAll(s, [{ type: 'take-off' }, ...glides(3)]);
+			// Let go over the lake, and a save there: down on the far shore, no battle.
+			expect(s.authority.snapshot()!.battle ?? null, `saved, step ${steps}`).toBeNull();
+			dispatchAll(s, steps % 2 ? [{ type: 'land' }] : glides(REACH - 2));
+			expect(typesOf(s.events)).toContain('landed');
+			expect(follows(s), `step ${steps}`).toEqual([]);
+			expect(typesOf(s.events)).not.toContain('battle-started');
+		}
 	});
 
 	it('with no bird standing nothing in the air ever notices the kid, and flying is peaceful', () => {

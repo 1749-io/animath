@@ -378,6 +378,51 @@ describe('other players on screen', () => {
 		expect(figures.children.length).toBe(1);
 	});
 
+	it('with the jetpack on fly three times as fast over every tile, though their page says only every other one', () => {
+		const spawn = spawnPoint(WORLD_SEED);
+		const { others, poofs, frame, frames, figureOf } = setup(spawn);
+		const look = { back: 'jetpack' };
+		others.seen(peer('ada', spawn, { look }));
+		frames(FADE_SECONDS + POOF_SECONDS + 0.2);
+		expect(poofs.playing).toBe(0);
+		const ada = figureOf('ada')!;
+		expect(ada.getObjectByName('set:space')).toBeUndefined();
+		others.seen(peer('ada', spawn, { look, busy: 'flight' }));
+		frames(RISE_SECONDS + 0.1);
+		// The flames of the jetpack, without the rest of the astronaut's set.
+		expect(ada.getObjectByName('set:space')).toBeDefined();
+		// A message every 0.1 s, two tiles on each time, as a page sends them.
+		let poofed = 0;
+		let furthest = 0;
+		let last = ada.position.z;
+		const goes = () => {
+			frame(1 / 60);
+			poofed = Math.max(poofed, poofs.playing);
+			furthest = Math.max(furthest, Math.abs(ada.position.z - last));
+			last = ada.position.z;
+		};
+		for (let n = 2; n <= 12; n += 2) {
+			others.seen(peer('ada', { x: spawn.x, y: spawn.y - n }, { look, busy: 'flight' }));
+			for (let k = 0; k < 6; k++) goes();
+		}
+		// Down two tiles further on, its flight there never said.
+		const down = { x: spawn.x, y: spawn.y - 14 };
+		others.seen(peer('ada', down, { look, busy: 'explore' }));
+		for (let k = 0; k < 9; k++) goes();
+		expect(poofed).toBe(0);
+		// Smoothly: a jet's frame is a third of a tile, never more.
+		expect(furthest).toBeLessThan(0.34);
+		// All fourteen tiles behind her already, in 0.75 s: a plain glider takes 2.1.
+		expect(ada.position.z).toBeCloseTo(down.y, 0);
+		frames(DESCEND_SECONDS + 0.3);
+		expect(others.tileOf('ada')).toEqual(down);
+		expect(ada.getObjectByName('set:space')).toBeUndefined();
+		// On foot she walks as ever, and further than a step is a poof again.
+		others.seen(peer('ada', { x: down.x, y: down.y - 3 }, { look }));
+		frame(1 / 60);
+		expect(ada.position.z).toBeCloseTo(down.y - 3, 5);
+	});
+
 	it('come down on the tile they say they are down on, even when it was never said to be flown', () => {
 		// Up over the lake, and then the landing tile, beyond the last tile flown, only as walked.
 		const spawn = spawnPoint(WORLD_SEED);

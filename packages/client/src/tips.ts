@@ -1,4 +1,12 @@
-import { canFightIn, festivalUp, getLand, type FestivalId, type LandId } from '@mathgame/engine';
+import {
+	canFightIn,
+	festivalUp,
+	getLand,
+	traitsOf,
+	type FestivalId,
+	type LandId,
+	type Outfit
+} from '@mathgame/engine';
 import { localDay } from './badges/day';
 import { flags } from './flags';
 import { touch } from './input/touch.svelte';
@@ -23,6 +31,9 @@ export interface TipContext {
 	land: LandId;
 	/** The tools owned in this land (`game.items`). */
 	items: readonly string[];
+	/** The skins won, and the ones worn. */
+	skins: readonly string[];
+	outfit: Outfit;
 	/** The team in this land, a species id per animal. */
 	party: readonly string[];
 	/** The animal book's kinds caught and told about by the druid, in every land. */
@@ -91,7 +102,15 @@ export const TIPS: readonly Tip[] = [
 	{ id: 'gliderChop', when: (c) => owns(c, 'glider') && owns(c, 'axe') },
 	{
 		id: 'birds',
-		when: (c) => owns(c, 'glider') && c.party.some((id) => canFightIn(id, 'air'))
+		when: (c) =>
+			owns(c, 'glider') &&
+			c.party.some((id) => canFightIn(id, 'air')) &&
+			// Not while a skin power keeps the birds away.
+			traitsOf(c).birdNotice > 0
+	},
+	{
+		id: 'jet',
+		when: (c) => owns(c, 'glider') && c.skins.includes('jetpack')
 	},
 	{ id: 'harness', when: (c) => owns(c, 'harness') },
 	{ id: 'slide', when: (c) => c.land === 'arctic' },
@@ -182,6 +201,8 @@ export function tipContext(): TipContext {
 	return {
 		land: game.land,
 		items: game.items,
+		skins: game.skins,
+		outfit: game.outfit,
 		party: game.party.map((animal) => animal.speciesId),
 		caught: game.caught,
 		told: game.told,

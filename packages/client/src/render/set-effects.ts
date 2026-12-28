@@ -684,6 +684,10 @@ node.rotation.order = 'YXZ';
  * in the air.
  */
 export class SetAura {
+	/** The set worn whole, and the effect of a skin power at work (`show`), which goes before it. */
+	private worn: string | null = null;
+	private power: string | null = null;
+	/** The one of the two on screen. */
 	private id: string | null = null;
 	private mesh: THREE.InstancedMesh | null = null;
 	private go = 0;
@@ -700,13 +704,28 @@ export class SetAura {
 	/** They wear `outfit` now. `fresh`: they just put it on, so a set it completes opens with a burst. */
 	wear(outfit: Outfit | undefined, fresh: boolean): void {
 		const id = wornSet(outfit)?.id ?? null;
-		if (id === this.id) return;
-		this.dispose();
+		if (id === this.worn) return;
+		this.worn = id;
+		if (this.draw() && fresh) this.burst = 0;
+	}
+
+	/** The effect a skin power shows now (`airEffect`), in the set's place, or null for none. */
+	show(power: string | null): void {
+		if (power === this.power) return;
+		this.power = power;
+		this.draw();
+	}
+
+	/** Put on screen what shows now: whether it is another effect than before. */
+	private draw(): boolean {
+		const id = this.power ?? this.worn;
+		if (id === this.id) return false;
+		this.clear();
 		this.id = id;
 		this.mesh = id === null ? null : meshOf(id);
-		if (!this.mesh) return;
+		if (!this.mesh) return false;
 		this.figure.add(this.mesh);
-		this.burst = fresh ? 0 : null;
+		return true;
 	}
 
 	/**
@@ -762,6 +781,12 @@ export class SetAura {
 
 	/** Off the trainer; its shape and material stay for the next one. */
 	dispose(): void {
+		this.worn = null;
+		this.power = null;
+		this.clear();
+	}
+
+	private clear(): void {
 		this.mesh?.removeFromParent();
 		this.mesh?.dispose();
 		this.mesh = null;

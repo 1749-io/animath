@@ -1283,7 +1283,7 @@ export class LocalAuthority implements Authority {
 	 * `GLIDE_TILES` ahead). From land or from the boat. Not a step.
 	 */
 	private takeOff(): void {
-		const player = { pos: this.pos, facing: this.facing, items: this.items };
+		const player = { pos: this.pos, facing: this.facing, items: this.items, outfit: this.outfit };
 		const result = takeOff(this.seed, this.edits, player);
 		if (!result.ok) {
 			this.emit({ type: 'take-off-refused', playerId: this.playerId, reason: result.reason });
@@ -1292,8 +1292,8 @@ export class LocalAuthority implements Authority {
 		this.flight = result.flight;
 		this.chaser = null;
 		this.moments.push('firsts.thermal');
-		const { from, dir, reach } = result.flight;
-		this.emit({ type: 'took-off', playerId: this.playerId, from: { ...from }, dir, reach });
+		const { from, dir, reach, traits } = result.flight;
+		this.emit({ type: 'took-off', playerId: this.playerId, from: { ...from }, dir, reach, traits });
 	}
 
 	/**
@@ -1317,7 +1317,7 @@ export class LocalAuthority implements Authority {
 		this.emit({ type: 'glided', playerId: this.playerId, pos: { ...this.pos }, flown: next.flown });
 		this.chartAlong([this.pos]);
 		if (this.chaser) return;
-		const bird = this.skyRoll(this.pos, this.steps);
+		const bird = this.skyRoll(next, this.pos, this.steps);
 		if (bird) this.follows(bird, this.pos, next.flown);
 	}
 
@@ -1378,7 +1378,7 @@ export class LocalAuthority implements Authority {
 		let noticed: { pos: GridPos; flown: number } | null = null;
 		for (let flown = flight.flown + 1; bird === null && flown <= landing.flown; flown++) {
 			const pos = flightTile(flight.from, flight.dir, flown);
-			bird = this.skyRoll(pos, this.steps + flown - flight.flown);
+			bird = this.skyRoll(flight, pos, this.steps + flown - flight.flown);
 			if (bird) noticed = { pos, flown };
 		}
 		return { landing, bird, noticed };
@@ -1389,9 +1389,12 @@ export class LocalAuthority implements Authority {
 	 * null: only while a bird stands in the team (the lead in the air: the
 	 * engine's `leadIndex` in the air realm), from the table of the sky over
 	 * that tile (`rollSkyEncounter`: one in twenty, whatever the lead and the
-	 * ground), on the step's own stream, so a flight replays from its steps.
+	 * ground, times what the flight's skin powers make of it: none with the
+	 * jetpack), on the step's own stream, so a flight replays from its steps.
 	 */
-	private skyRoll(pos: GridPos, steps: number): AnimalInstance | null {
+	private skyRoll(flight: Flight, pos: GridPos, steps: number): AnimalInstance | null {
+		// Never worked out where the answer is always no: a save in the air asks for every tile left.
+		if (flight.traits.birdNotice === 0) return null;
 		const lead = this.party[leadIndex(this.party, 'air')];
 		if (!lead) return null;
 		const rng = new Rng(hashInts(this.seed, SKY_SALT, steps));
@@ -1408,7 +1411,8 @@ export class LocalAuthority implements Authority {
 			site,
 			getAnimal(lead.speciesId).tier,
 			this.book.caught,
-			soughtOf(this.book)
+			soughtOf(this.book),
+			flight.traits.birdNotice
 		);
 		if (!bird) return null;
 		// One id per step a bird notices on, however often a save lands the flight ahead of time.

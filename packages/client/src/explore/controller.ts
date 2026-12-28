@@ -23,6 +23,7 @@ import {
 	type PartyIntent,
 	seekChests
 } from '@mathgame/engine';
+import { takeOffCues } from '../render/power-looks';
 import { sfx } from '../audio/sfx.svelte';
 import type { Keyboard, TeamPick } from '../input/keyboard';
 import { motion } from '../motion';
@@ -120,7 +121,8 @@ interface FlightOnScreen {
  * the keyboard says the hold is long enough and the step under way is done;
  * the trainer crouches as it winds up. In the air the trainer rises, then
  * glides a tile per `glide`, sent each time the last tile is flown
- * (`GLIDE_SECONDS`), for as long as Space is held. Let go, it glides on to
+ * (`GLIDE_SECONDS`, over the flight's `flightPace`: the skin powers'), for as
+ * long as Space is held. Let go, it glides on to
  * where the engine says it comes down (`landingDistance`, where the landing
  * ring stands), sends `land` there, and comes down; the reach lands it by
  * itself. Nothing else is taken in the air: no step, no Talk, no pick, no
@@ -275,9 +277,9 @@ export class ExploreController {
 			case 'took-off': {
 				if (event.playerId !== this.playerId) break;
 				team.close();
-				const { from, dir, reach } = event;
+				const { from, dir, reach, traits } = event;
 				this.flight = {
-					flight: { from, dir, reach, flown: 0 },
+					flight: { from, dir, reach, flown: 0, traits },
 					phase: 'rise',
 					t: 0,
 					letGo: false,
@@ -291,6 +293,7 @@ export class ExploreController {
 				// Up into the air: a bird in the team flies behind the trainer (the lead in the
 				// air); with none, the lead shrinks away (`update`).
 				sfx.play('whoosh');
+				for (const cue of takeOffCues(game)) sfx.play(cue);
 				break;
 			}
 			case 'bird-follows':
@@ -578,9 +581,16 @@ export class ExploreController {
 			f.t = 0;
 		}
 		if (f.phase === 'glide') {
-			this.progress = Math.min(1, this.progress + dt / GLIDE_SECONDS);
-			// Over the tile: the next one starts on this frame, so a glide never stalls a frame a tile.
-			if (this.progress >= 1) this.overTile(f);
+			// Over the tile: the next one starts on this frame with what is left of it, so a fast
+			// glide keeps its pace however few frames a second, several tiles a frame if need be.
+			let on = this.progress + (dt / GLIDE_SECONDS) * f.flight.traits.flightPace;
+			while (on >= 1) {
+				this.progress = 1;
+				this.overTile(f);
+				if (f.phase !== 'glide' || this.progress >= 1) break;
+				on -= 1;
+			}
+			if (f.phase === 'glide' && this.progress < 1) this.progress = on;
 		} else {
 			f.t += dt;
 			if (f.t >= DESCEND_SECONDS) this.touchDown(f);

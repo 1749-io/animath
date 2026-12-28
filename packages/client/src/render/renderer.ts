@@ -31,6 +31,7 @@ import { buildPlaneMesh, disposePlane, doorOf, posePlane, type PlanePose } from 
 import { WatchedFights } from './fights';
 import { release } from './merge';
 import { OtherPlayers } from './others';
+import { airEffect } from './power-looks';
 import { SetAura, effectSamples } from './set-effects';
 import { outfitKey } from './skins';
 import { COLORS, GLIDER_COLORS, PLAYER_LOOK } from './palette';
@@ -860,6 +861,9 @@ export class GameRenderer {
 			motion.reduced
 		);
 		const dt = this.lastT < 0 ? 0 : Math.min(0.1, Math.max(0, t - this.lastT));
+		this.aura.show(
+			this.air.lift > 0 ? airEffect({ outfit: this.outfit, items: ['glider'] }) : null
+		);
 		this.aura.update(t, dt, this.going, 1, motion.reduced, this.covered);
 		// The others walk and fade (their followers are figures too, idled below), and their
 		// battles play beside them.
