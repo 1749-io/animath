@@ -909,3 +909,7 @@ Codified: [[DEVELOPMENT]] § Testing ideology (a ladder is tested as the puzzles
 - **A band end written in the table but never asked.** The balance's box was 2–9 at 8, but `a × □ = b × c` needs a product another pair makes, and 2 × 2–5 never has one, so the box was always 3–9 and PRODUCT copied the table's 2–9. Found by the adversarial review. Prose taken from a table is a claim about what the generator does: sample the ends, not the table.
 
 Codified: [[DEVELOPMENT]] § Testing ideology (a ladder is tested as the puzzles it makes; a band end no puzzle can reach is never quoted) and `puzzles.test.ts`'s every-kind ladder test, which fails when a step asks the very puzzles of the one below, or only puzzles the one below asks where the step below is small enough to sample, and pins the steps that are not (`UNSAMPLED`).
+
+### 2026-12-31 / 1749 fork, question-levels / Changes to shared sums affected the shop `[learned]`
+
+The first change to easy battle questions also changed the boat purchase sum. Both draw from the same first step. The shop test in `packages/client/test/doctor-controller.test.ts` caught the change. Step one now keeps the original draw, and `packages/engine/test/reception.test.ts` checks that later steps never move backwards for the same draw.

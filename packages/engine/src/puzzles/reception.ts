@@ -20,7 +20,27 @@ export function attackKinds(index: number): readonly ReceptionKind[] {
 	return index % 2 === 0 ? ['add'] : ['sequence'];
 }
 
-/** Keep the normal difficulty for rewards and records. Only the numbers on screen change. */
+/**
+ * Repeated totals give more practice towards one end of a range. Each step
+ * still has at least two possible answers, even when counting on from four
+ * visible numbers. The same step means the same thing in and out of battle.
+ */
+const TOTALS: readonly (readonly number[])[] = [
+	// Easy
+	[2, 3, 4, 5], // Preserve the original sums for trades.
+	[2, 3, 4, 4, 5, 5],
+	[3, 4, 5],
+	[3, 4, 5, 5],
+	[4, 5, 5],
+	// Medium
+	[6, 6, 7],
+	[6, 7, 7],
+	// Hard
+	[8, 8, 8, 9, 9, 10],
+	[8, 9, 10],
+	[8, 9, 9, 10, 10, 10]
+];
+
 export function receptionPuzzle(
 	rng: Rng,
 	step: number,
@@ -28,12 +48,14 @@ export function receptionPuzzle(
 ): Puzzle {
 	const difficulty = clampDifficulty(step);
 	const kind = receptionKind(rng.pick(kinds));
-	const limit = Math.min(10, Math.max(5, difficulty + 2));
-	const answer = rng.int(kind === 'sequence' ? 4 : 2, limit);
+	const totals = TOTALS[difficulty - 1]!;
+	const answer = rng.pick(kind === 'sequence' ? totals.filter((n) => n >= 4) : totals);
 	let numbers: number[];
 	switch (kind) {
 		case 'add': {
-			const first = rng.int(1, answer - 1);
+			// A big total alone can still be a single step, e.g. 9 + 1.
+			const least = answer <= 5 ? 1 : answer <= 7 ? 2 : 3;
+			const first = rng.int(least, answer - least);
 			numbers = [first, answer - first];
 			break;
 		}

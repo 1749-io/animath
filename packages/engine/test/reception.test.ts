@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { ANIMALS } from '../src/animals/catalog.js';
-import { ATTACK_LEVELS } from '../src/animals/types.js';
+import { ATTACK_LEVELS, type AttackLevel } from '../src/animals/types.js';
 import { attackPuzzle, escapePuzzle } from '../src/battle/attack.js';
 import { chestPuzzle, drawChestPuzzle } from '../src/chests/puzzle.js';
 import { farePuzzle, LANDS } from '../src/lands/lands.js';
@@ -33,18 +33,24 @@ function solve(p: Puzzle) {
 	throw new Error('Unexpected classroom topic ' + p.kind);
 }
 
-function verify(p: Puzzle) {
+const ranges = { 1: [2, 5], 2: [6, 7], 3: [8, 10] } as const;
+
+function verify(p: Puzzle, level: AttackLevel = p.difficulty <= 5 ? 1 : p.difficulty <= 7 ? 2 : 3) {
 	const n = solve(p);
-	if (n < 1 || n > (p.difficulty <= 3 ? 5 : 10) || !checkAnswer(p, n) || checkAnswer(p, n + 1))
-		throw new Error(p.prompt);
+	const [min, max] = ranges[level];
+	if (n < min || n > max || !checkAnswer(p, n) || checkAnswer(p, n + 1))
+		throw new Error(`Level ${level}: ${p.prompt} gives ${n}`);
 	const face = puzzleFace(p);
 	if (!face || !readPuzzleFace(face)) throw new Error(p.prompt);
-	if (p.kind === 'add' && puzzleHint(face)?.form !== 'dots')
-		throw new Error('No dot hint for ' + p.prompt);
+	if (p.kind === 'add') {
+		if (puzzleHint(face)?.form !== 'dots') throw new Error('No dot hint for ' + p.prompt);
+		if (Math.min(...face.numbers) < level) throw new Error(`Level ${level}: ${p.prompt}`);
+	}
+	return n;
 }
 
 describe('Reception maths', () => {
-	it('covers the three topics for every animal without changing the offered attacks', () => {
+	it('keeps every animal and attack in the chosen level, with all three topics available', () => {
 		const rng = new Rng(72938);
 		for (const species of ANIMALS) {
 			const seen = new Set<string>();
@@ -53,7 +59,7 @@ describe('Reception maths', () => {
 					const asked = new Set<string>();
 					for (let draw = 0; draw < 32; draw++) {
 						const p = attackPuzzle(rng, species, i + 1, level);
-						verify(p);
+						verify(p, level);
 						seen.add(p.kind);
 						asked.add(p.kind);
 					}
@@ -61,21 +67,22 @@ describe('Reception maths', () => {
 				}
 			}
 			expect([...seen].sort(), species.id).toEqual(['add', 'blocks', 'sequence']);
-			for (const missed of [false, true]) verify(escapePuzzle(rng, species, ANIMALS[0]!, missed));
+			for (const missed of [false, true])
+				verify(escapePuzzle(rng, species, ANIMALS[0]!, missed), 1);
 		}
 	});
-	it('asks a range of small additions, visible groups and next numbers at every level', () => {
-		const rng = new Rng(2412);
-		for (let d = 1; d <= 10; d++) {
-			const seen = new Set<string>();
-			for (let i = 0; i < 500; i++) {
-				const p = receptionPuzzle(rng, d);
-				verify(p);
-				seen.add(p.kind + solve(p));
-			}
-			for (const kind of ['add', 'blocks', 'sequence']) {
-				expect(seen.has(kind + '5')).toBe(true);
-				expect(seen.has(kind + '10')).toBe(d >= 8);
+	it('varies the answer at every step and never moves backwards for the same draw', () => {
+		for (const kind of ['add', 'blocks', 'sequence'] as const) {
+			let previous: number[] = [];
+			for (let d = 1; d <= 10; d++) {
+				const rng = new Rng(2412);
+				const answers = Array.from({ length: 128 }, () => verify(receptionPuzzle(rng, d, [kind])));
+				expect(new Set(answers).size, `${kind} step ${d}`).toBeGreaterThan(1);
+				expect(
+					previous.every((n, i) => answers[i]! >= n),
+					`${kind} step ${d}`
+				).toBe(true);
+				previous = answers;
 			}
 		}
 	});
