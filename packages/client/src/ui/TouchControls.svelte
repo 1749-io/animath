@@ -346,4 +346,31 @@
 				var(--hud-shadow);
 		}
 	}
+	@media (max-width: 900px) and (max-height: 354px) {
+		.dpad {
+			bottom: calc(10px + var(--safe-bottom));
+			left: calc(10px + var(--safe-left));
+			width: 144px;
+			height: 144px;
+		}
+		.menu-button {
+			right: calc(94px + var(--safe-right));
+			bottom: calc(10px + var(--safe-bottom));
+			width: 60px;
+			height: 60px;
+		}
+		.talk-button {
+			right: calc(12px + var(--safe-right));
+			bottom: calc(26px + var(--safe-bottom));
+			width: 72px;
+			height: 72px;
+			font-size: 17px;
+		}
+		.fly-button {
+			right: calc(16px + var(--safe-right));
+			bottom: calc(106px + var(--safe-bottom));
+			width: 60px;
+			height: 60px;
+		}
+	}
 </style>

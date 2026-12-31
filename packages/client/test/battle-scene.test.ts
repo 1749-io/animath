@@ -3,6 +3,7 @@ import { parse, type AST } from 'svelte/compiler';
 import * as THREE from 'three';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { touch } from '../src/input/touch.svelte';
+import { COMPACT_SCREEN } from '../src/short-screen';
 import { motion } from '../src/motion';
 import {
 	BattleScene,
@@ -521,7 +522,7 @@ describe('a short screen', () => {
 		'src/ui/Celebration.svelte'
 	];
 
-	it('is SHORT_SCREEN in every short-screen query of the battle’s pieces and styles', () => {
+	it('uses the same short and compact screen heights as the battle camera', () => {
 		const lines = [
 			...PIECES.map((file) => [file, svelteSources.get(file) ?? ''] as const),
 			['src/styles.css', styles] as const
@@ -531,7 +532,9 @@ describe('a short screen', () => {
 			heights: [...text.matchAll(/@media \(max-height: (\d+)px\)\s*\{/g)].map((m) => Number(m[1]))
 		}));
 		const bad = lines.filter(
-			({ heights }) => heights.length === 0 || heights.some((h) => h !== SHORT_SCREEN)
+			({ heights }) =>
+				!heights.includes(SHORT_SCREEN) ||
+				heights.some((h) => h !== SHORT_SCREEN && h !== COMPACT_SCREEN)
 		);
 		expect(bad).toEqual([]);
 	});
@@ -543,7 +546,12 @@ describe('a short screen', () => {
 			);
 		const short = Number(found?.[1]);
 		expect(short).toBeGreaterThan(0);
+		const compact = styles.split(`@media (max-height: ${COMPACT_SCREEN}px)`)[1];
+		expect(compact).toContain('--battle-panel: calc(204px + var(--safe-bottom))');
 		for (const touchControls of [true, false]) {
+			expect(battlePanelHeight(320, touchControls, 0)).toBe(204);
+			expect(battlePanelHeight(COMPACT_SCREEN, touchControls, 21)).toBe(225);
+			expect(battlePanelHeight(COMPACT_SCREEN + 1, touchControls, 0)).toBe(short);
 			expect(battlePanelHeight(SHORT_SCREEN, touchControls, 0)).toBe(short);
 			expect(battlePanelHeight(SHORT_SCREEN, touchControls, 21)).toBe(short + 21);
 			expect(battlePanelHeight(SHORT_SCREEN + 1, touchControls, 0)).toBe(touchControls ? 364 : 260);

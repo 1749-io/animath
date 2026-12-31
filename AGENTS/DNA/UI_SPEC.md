@@ -4,6 +4,8 @@ How the title and the two modes are laid out and behave. Visual language is in [
 
 ## Frame
 
+The 1749 fork also supports 568×320 landscape. At 354 CSS pixels tall or below, the battle panel uses 204 pixels plus the bottom safe area and the number keys remain 44 pixels tall. The 3D battle camera reserves the same space. Check the game with browser bars visible and with the [Home Screen launch](https://support.apple.com/en-gb/guide/iphone/iphea86e5236/ios). On iPhone the Full screen guide appears on the title and portrait prompt until the game runs as a web app.
+
 - The game is full-screen: one `<canvas>` filling the window, a DOM overlay (`#ui`) on top. The overlay is `pointer-events: none` except for its children, so a pointer anywhere else falls through to the canvas; keys are heard on the window, whatever has the focus.
 - The target viewports are a laptop at 1280×720, a tablet in landscape at 1024×768 (and 1180×820), and the phone sizes held sideways named below. Every screen holds at the laptop's and the tablet's sizes, with the touch controls on at the tablet sizes (§ Pointer and touch). While the touch controls are on, a screen held upright (taller than wide) shows "Turn your screen sideways to play!" over everything, with a tablet outline turning onto its side (with reduced motion, lying still on its side), and takes no taps until it is turned.
 - **A phone held sideways** is a screen 560 px tall or less (`SHORT_SCREEN`), one line for the whole game, except the pause menu's animal book, My puzzles and My badges, which use 500. A screen has a phone layout only where its own section says so. The battle's screen (wild battles and friendly matches), the explore screen and the druid's card hold on one at 844×390 with an iPhone's notch and home indicator, 740×360 and 667×375, in both languages (§ Battle mode, "On a phone held sideways"; § Explore mode, "The corners"; § Doctor, "On a phone held sideways"). The animal book (§ Pause menu) has rules of its own. On a touch screen 900 px wide or less, the druid's line takes a row of its own.
@@ -63,6 +65,8 @@ The first screen, every time the page opens (except the throwaway switches, whic
 - It holds at 1280×720 and 1024×768 in both languages, and with the touch controls on at 1180×820, the name tags clear of the card on every screen of it.
 
 ## Explore mode
+
+In the 1749 fork the tired-team hint can turn into a tent button labelled “Go to the druid? OK”. It leaves the map and walking controls available. Walking closer restarts the wait, and other interactions still have priority. Check with `?party=squirrel:0&world=1` and wait eight seconds, tap OK, count the blocks and answer. A healthy team gets no offer.
 
 ```
 ┌────────────────────────────────────────────────────────┐

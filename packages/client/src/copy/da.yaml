@@ -1414,6 +1414,7 @@ explore:
   notAtTent: Gå hen til et telt for at snakke med druiden.
   surprise: Druiden har en overraskelse til dig! Gå hen til et telt.
   tired: Dine dyr er trætte. Gå hen til druidens telt!
+  helpToTent: Gå til druiden?
   tiredSail: Dine dyr er trætte. Sejl hen til druidens telt!
   tiredFly: Dine dyr er trætte. Flyv ud og find druidens telt!
   doctorArrow: Vejen til druidens telt
@@ -2151,6 +2152,12 @@ sound:
   chipHint: Tryk på N for at tænde den igen
 
 title:
+  fullScreen: Fuld skærm
+  onPhone: Fuld skærm på iPhone
+  share: I Safari skal du trykke på Del og derefter Føj til hjemmeskærm.
+  install: Lad Åbn som webapp være slået til, hvis du ser det. Tryk på Tilføj.
+  launch: Åbn Animath fra hjemmeskærmen og vend telefonen på tværs.
+  separate: Safari og appen gemmer hvert sit spil. Vil du spille videre her, så vælg Skjul værktøjslinje i Safaris sidemenu.
   name: Animath
   continue: Fortsæt
   newGame: Nyt spil

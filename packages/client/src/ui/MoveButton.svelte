@@ -182,4 +182,15 @@
 			line-height: 1.15;
 		}
 	}
+	@media (max-height: 354px) {
+		.disc,
+		:global(.touch) .disc {
+			width: 28px;
+			height: 28px;
+		}
+		.word,
+		.hint {
+			font-size: 16px;
+		}
+	}
 </style>

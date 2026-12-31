@@ -13,6 +13,7 @@ import {
 } from '@mathgame/engine';
 import { afterEach, describe, expect, it } from 'vitest';
 import { LocalAuthority, WORLD_SEED } from '../src/authority/local';
+import { DoctorHelp } from '../src/explore/doctor-help';
 import { t } from '../src/copy';
 import {
 	ARROW_REACH,
@@ -77,6 +78,74 @@ afterEach(() => {
 	pause.open = false;
 	doctor.reset();
 	doctorWay.reset();
+});
+
+describe('an optional lift to the druid', () => {
+	it('gives a child following the arrow time and waits for consent when they get stuck', () => {
+		const help = new DoctorHelp();
+		expect(help.update(9, 0, 0)).toBe(false);
+		expect(help.update(10, 5, 7)).toBe(false);
+		expect(help.update(8, 6, 1)).toBe(false);
+		expect(help.update(8, 11, 1)).toBe(false);
+		expect(help.update(9, 12, 1)).toBe(true);
+		expect(help.update(7, 13, 1)).toBe(false);
+		expect(help.update(null, 13, 99)).toBe(false);
+		expect(help.update(7, 13, 7)).toBe(false);
+		expect(help.update(7, 13, 1)).toBe(true);
+	});
+
+	it('waits while paused, then takes a tired team to the right tile and opens a normal puzzle', () => {
+		const { authority, events, way } = setup({
+			...newGame(1, testStarter()),
+			party: [squirrel(0)]
+		});
+		const start = { ...game.pos };
+		const spot = nearestTent(game.seed, game.pos)!;
+		pause.open = true;
+		way.overlay(10, true);
+		expect(doctorWay.offer).toBe(false);
+		pause.open = false;
+		way.overlay(7, true);
+		expect(doctorWay.offer).toBe(false);
+		way.overlay(1, true);
+		expect(doctorWay.offer).toBe(true);
+		expect(game.pos).toEqual(start);
+		const before = authority.stepsTaken;
+		authority.visitNearestDoctor();
+		expect(game.pos).toEqual(spot.stand);
+		expect(game.facing).toBe(spot.facing);
+		expect(authority.stepsTaken).toBe(before);
+		expect(game.party[0]!.hp).toBe(0);
+		const update = events.find((e) => e.type === 'doctor-visit-updated');
+		if (!update || update.state.phase.kind !== 'solving')
+			throw new Error('Expected a healing puzzle');
+		authority.visitNearestDoctor();
+		expect(events.filter((e) => e.type === 'doctor-visit-started')).toHaveLength(1);
+		authority.dispatch({
+			type: 'doctor',
+			intent: { type: 'answer', input: String(update.state.phase.puzzle.answer) }
+		});
+		expect(game.party[0]!.hp).toBe(getAnimal('squirrel').maxHp);
+		way.overlay(12, true);
+		expect(doctorWay.offer).toBe(false);
+	});
+
+	it('leaves a team with a fit animal and a team in flight where they are', () => {
+		for (const hp of [0, 3]) {
+			const { authority, way, events } = setup({
+				...newGame(1, testStarter()),
+				party: [squirrel(hp)],
+				items: ['glider']
+			});
+			if (!hp) authority.dispatch({ type: 'take-off' });
+			way.overlay(10, true);
+			expect(doctorWay.offer).toBe(false);
+			authority.visitNearestDoctor();
+			expect(
+				events.some((e) => e.type === 'player-placed' || e.type === 'doctor-visit-started')
+			).toBe(false);
+		}
+	});
 });
 
 describe('the way to the doctor', () => {

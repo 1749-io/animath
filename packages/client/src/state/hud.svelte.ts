@@ -416,6 +416,10 @@ class HudView {
 	 * there, and its team is not tired (`needsTent`).
 	 */
 	tired = $derived(needsTent(game.party, game.realm));
+	/** A shortcut never takes the place of a chest, tool or other interaction. */
+	helpToTent = $derived(
+		doctorWay.offer && this.tired && !game.flying && this.action === null && this.enterReady
+	);
 	/**
 	 * The line under it: what Enter does here (talk, chop, break, fish), else that
 	 * the team is tired and needs a doctor's tent (for as long as it does: walk,

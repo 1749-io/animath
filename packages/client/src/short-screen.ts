@@ -10,3 +10,6 @@
  * (`battle-scene.test.ts` and `edges.test.ts` hold them to it).
  */
 export const SHORT_SCREEN = 560;
+
+/** Smaller phones and a landscape browser with toolbars showing. */
+export const COMPACT_SCREEN = 354;

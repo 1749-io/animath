@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { touch } from '../input/touch.svelte';
 import { motion } from '../motion';
 import { safeArea } from '../safe-area';
-import { SHORT_SCREEN } from '../short-screen';
+import { COMPACT_SCREEN, SHORT_SCREEN } from '../short-screen';
 import {
 	animateFlight,
 	animateIdle,
@@ -80,14 +80,15 @@ export { SHORT_SCREEN };
  * `height` pixels tall, from its bottom edge. Mirrors `--battle-panel` in
  * `styles.css` (`clamp(260px, 40vh, 360px)`, and `clamp(364px, 48vh, 400px)`
  * with the touch controls on, where seven rows a finger tall must fit; on a
- * short screen 228 px, touch or not; all over the safe area's bottom inset);
- * change both together.
+ * short screen 228 px, or 204 px on the smallest phones, plus the bottom inset).
+ * Change both together.
  */
 export function battlePanelHeight(
 	height: number,
 	touchControls = touch.on,
 	bottomInset = safeArea().bottom
 ): number {
+	if (height <= COMPACT_SCREEN) return 204 + bottomInset;
 	const cards =
 		height <= SHORT_SCREEN
 			? 228

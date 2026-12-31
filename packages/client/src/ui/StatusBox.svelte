@@ -164,4 +164,34 @@
 			height: 18px;
 		}
 	}
+	@media (max-height: 354px) {
+		.box {
+			padding: 3px 9px;
+			border-radius: 12px;
+		}
+		.name {
+			margin: 0;
+			font-size: 16px;
+			line-height: 17px;
+		}
+		.paw {
+			width: 15px;
+			height: 15px;
+		}
+	}
+	@media (max-width: 960px) and (max-height: 260px) {
+		.box {
+			padding: 2px 6px;
+		}
+		.name {
+			line-height: 14px;
+			font-size: 16px;
+		}
+		.box :global(.thick .text) {
+			font-size: 16px;
+		}
+		.box :global(.thick .track) {
+			height: 10px;
+		}
+	}
 </style>

@@ -1491,6 +1491,7 @@ explore:
   # Under the latest message for as long as no animal can fight (after a lost
   # battle), until the druid has helped one: nothing jumps out of the grass meanwhile.
   tired: Your animals are tired. Walk to the druid's tent!
+  helpToTent: Go to the druid?
   # The same, out on the water in the boat.
   tiredSail: Your animals are tired. Sail to the druid's tent!
   # The same, walled in where no tent is a walk away, with the paraglider (no druid
@@ -2537,6 +2538,12 @@ sound:
   chipHint: Press N to turn it back on
 
 title:
+  fullScreen: Full screen
+  onPhone: Full screen on iPhone
+  share: In Safari, tap Share, then Add to Home Screen.
+  install: Leave Open as Web App on if shown. Tap Add.
+  launch: Open Animath from your Home Screen and turn your phone sideways.
+  separate: Safari and the app save separate games. To keep playing here, choose Hide Toolbar in Safari’s page menu.
   # The game's name, big, at the top of the title screen.
   name: Animath
   # The menu's rows.

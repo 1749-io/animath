@@ -123,4 +123,16 @@
 			transition: none;
 		}
 	}
+	@media (max-width: 690px) and (max-height: 560px) {
+		.levels {
+			gap: 6px;
+		}
+		.level {
+			padding: 0 5px;
+			min-width: 66px;
+		}
+		.word {
+			font-size: 16px;
+		}
+	}
 </style>

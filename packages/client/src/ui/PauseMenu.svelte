@@ -1850,4 +1850,60 @@
 			font-size: 16px;
 		}
 	}
+	/* Leave the resume button in reach with a starter team on a small phone. */
+	@media (max-width: 900px) and (max-height: 560px) {
+		.menu:not(.book-open) {
+			width: calc(100vw - 16px - var(--safe-left) - var(--safe-right));
+			max-height: calc(100% - 16px);
+			padding: 8px;
+			--tap: 44px;
+		}
+		.title-line.tiles {
+			gap: 4px;
+			margin-bottom: 4px;
+		}
+		.title-line.tiles .row.item {
+			margin: 0;
+		}
+		.title-line .title {
+			font-size: 22px;
+		}
+		.row {
+			gap: 5px;
+			padding-inline: 6px;
+			font-size: 16px;
+		}
+		.columns {
+			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+			gap: 8px;
+		}
+		.side {
+			padding: 8px;
+			overflow-wrap: anywhere;
+		}
+		.side .soft,
+		.side-title {
+			font-size: 18px;
+		}
+		.note {
+			font-size: 16px;
+		}
+		.heading {
+			font-size: 16px;
+			margin: 0 0 2px 6px;
+		}
+		.bar {
+			width: 110px;
+		}
+		.tags {
+			width: auto;
+		}
+		.pair {
+			margin-top: 4px;
+			gap: 4px;
+		}
+		.pair .button {
+			padding-inline: 12px;
+		}
+	}
 </style>

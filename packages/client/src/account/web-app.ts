@@ -8,7 +8,9 @@
 export function runsAsWebApp(): boolean {
 	try {
 		const safari = (navigator as Navigator & { standalone?: boolean }).standalone === true;
-		return safari || window.matchMedia('(display-mode: standalone)').matches;
+		return (
+			safari || window.matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches
+		);
 	} catch {
 		return false;
 	}

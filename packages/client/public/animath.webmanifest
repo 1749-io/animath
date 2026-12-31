@@ -1,0 +1,12 @@
+{
+	"id": "./",
+	"name": "Animath",
+	"short_name": "Animath",
+	"start_url": "./",
+	"scope": "./",
+	"display": "fullscreen",
+	"orientation": "landscape",
+	"background_color": "#8fd3f4",
+	"theme_color": "#8fd3f4",
+	"icons": [{ "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }]
+}

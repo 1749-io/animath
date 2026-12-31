@@ -156,4 +156,10 @@
 	.off {
 		opacity: 0.45;
 	}
+	@media (max-height: 354px) {
+		.pad:not(.big) {
+			grid-template-columns: repeat(3, 50px) 58px;
+			gap: 4px;
+		}
+	}
 </style>

@@ -77,7 +77,16 @@
 	:root,
 	:root.touch {
 		--battle-panel: calc(228px + var(--safe-bottom));
-		--doctor-panel: min(calc(364px + var(--safe-bottom)), calc(100vh - 8px - var(--safe-top)));
+		--doctor-panel: min(calc(364px + var(--safe-bottom)), calc(100% - 8px - var(--safe-top)));
+	}
+}
+
+/* Small phones and landscape Safari with its toolbars visible. */
+@media (max-height: 354px) {
+	:root,
+	:root.touch {
+		--battle-panel: calc(204px + var(--safe-bottom));
+		--tap: 44px;
 	}
 }
 

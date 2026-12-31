@@ -35,11 +35,14 @@
 	import BadgeNote from './BadgeNote.svelte';
 	import FestiveButton from './FestiveButton.svelte';
 	import TitleScreen from './TitleScreen.svelte';
+	import IPhoneScreen from './IPhoneScreen.svelte';
+	import { runsAsWebApp } from '../account/web-app';
 	import TouchControls from './TouchControls.svelte';
 	import Travel from './Travel.svelte';
 
 	/** A game is under way: not loading, not at the title. */
 	const playing = $derived(!title.open && game.mode !== 'loading' && game.mode !== 'title');
+	const phoneInBrowser = /\biPhone\b/.test(navigator.userAgent) && !runsAsWebApp();
 </script>
 
 {#if title.open}
@@ -125,8 +128,11 @@
 		<div class="turn-card">
 			<div class="tablet" aria-hidden="true"></div>
 			<div class="turn-text">{t('explore.turnSideways')}</div>
+			{#if phoneInBrowser}<IPhoneScreen />{/if}
 		</div>
 	</div>
+{:else if phoneInBrowser && title.open && title.screen === 'menu' && !account.card && !behind.shown}
+	<IPhoneScreen corner />
 {/if}
 
 <style>
@@ -151,6 +157,8 @@
 		background: #8fd3f4;
 	}
 	.turn-card {
+		box-sizing: border-box;
+		width: 100%;
 		display: grid;
 		justify-items: center;
 		gap: 24px;
