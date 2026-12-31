@@ -121,7 +121,7 @@
 	}
 	p {
 		margin: 0 0 12px;
-		font-size: 15px;
+		font-size: 16px;
 	}
 	@media (orientation: landscape) {
 		.guide {

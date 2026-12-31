@@ -119,7 +119,7 @@
 			padding: 5px 8px;
 		}
 		.new {
-			font-size: 14px;
+			font-size: 16px;
 		}
 		.name,
 		.found {

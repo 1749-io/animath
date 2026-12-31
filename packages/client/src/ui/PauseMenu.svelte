@@ -1871,7 +1871,7 @@
 		.row {
 			gap: 5px;
 			padding-inline: 6px;
-			font-size: 15px;
+			font-size: 16px;
 		}
 		.columns {
 			grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -1886,7 +1886,7 @@
 			font-size: 18px;
 		}
 		.note {
-			font-size: 15px;
+			font-size: 16px;
 		}
 		.heading {
 			font-size: 16px;

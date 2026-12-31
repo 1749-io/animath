@@ -132,7 +132,7 @@
 			min-width: 66px;
 		}
 		.word {
-			font-size: 15px;
+			font-size: 16px;
 		}
 	}
 </style>

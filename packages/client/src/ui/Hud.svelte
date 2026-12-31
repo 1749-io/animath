@@ -1187,11 +1187,11 @@
 		}
 		.coords {
 			padding: 2px 6px;
-			font-size: 14px;
+			font-size: 16px;
 		}
 		.hint {
 			padding: 5px 10px;
-			font-size: 15px;
+			font-size: 16px;
 		}
 	}
 </style>

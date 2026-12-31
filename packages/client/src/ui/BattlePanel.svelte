@@ -1335,7 +1335,7 @@
 		}
 		.battle-line {
 			padding: 3px 8px;
-			font-size: 14px;
+			font-size: 16px;
 			top: calc(4px + var(--safe-top));
 			right: calc(8px + var(--safe-right));
 			max-width: calc(100% - 210px - var(--safe-left) - var(--safe-right));

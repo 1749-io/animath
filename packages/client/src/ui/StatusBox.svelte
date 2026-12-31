@@ -171,7 +171,7 @@
 		}
 		.name {
 			margin: 0;
-			font-size: 14px;
+			font-size: 16px;
 			line-height: 17px;
 		}
 		.paw {
@@ -185,10 +185,10 @@
 		}
 		.name {
 			line-height: 14px;
-			font-size: 13px;
+			font-size: 16px;
 		}
 		.box :global(.thick .text) {
-			font-size: 14px;
+			font-size: 16px;
 		}
 		.box :global(.thick .track) {
 			height: 10px;
