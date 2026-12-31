@@ -909,3 +909,7 @@ Codified: [[DEVELOPMENT]] § Testing ideology (a ladder is tested as the puzzles
 - **A band end written in the table but never asked.** The balance's box was 2–9 at 8, but `a × □ = b × c` needs a product another pair makes, and 2 × 2–5 never has one, so the box was always 3–9 and PRODUCT copied the table's 2–9. Found by the adversarial review. Prose taken from a table is a claim about what the generator does: sample the ends, not the table.
 
 Codified: [[DEVELOPMENT]] § Testing ideology (a ladder is tested as the puzzles it makes; a band end no puzzle can reach is never quoted) and `puzzles.test.ts`'s every-kind ladder test, which fails when a step asks the very puzzles of the one below, or only puzzles the one below asks where the step below is small enough to sample, and pins the steps that are not (`UNSAMPLED`).
+
+### 2026-12-31 | Early years fork | Short screen sizing ignored narrow screens [learned]
+
+The short-screen rule sized each apple by height only. Two groups of apples then overflowed on a 320 pixel wide phone. The width now uses both dimensions. The viewport sweep in `early-years/play.mjs` checks that the puzzle controls stay on screen.

@@ -1,0 +1,12 @@
+{
+	"extends": "../tsconfig.base.json",
+	"compilerOptions": {
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"paths": {
+			"three": ["../packages/client/node_modules/@types/three/index.d.ts"],
+			"three/*": ["../packages/client/node_modules/@types/three/*"]
+		},
+		"allowImportingTsExtensions": true
+	},
+	"include": ["*.ts"]
+}

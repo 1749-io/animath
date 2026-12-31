@@ -1,3 +1,7 @@
+## Pebble Bay for ages 4+
+
+On this fork's `early-years` branch, [download the game](https://github.com/1749-io/animath/raw/refs/heads/early-years/docs/index.html) and open the saved HTML file in a browser. The [play and hosting guide](early-years/README.md) covers addition practice, difficulty and free GitHub Pages setup. The original project instructions below apply to the upstream game.
+
 # Animath
 
 A cheerful low-poly adventure for kids where every attack is a math puzzle. Explore a procedurally generated world, catch animals, battle Game Boy Pokémon style — and hit harder by solving harder math.
