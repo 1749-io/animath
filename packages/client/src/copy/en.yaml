@@ -1491,6 +1491,7 @@ explore:
   # Under the latest message for as long as no animal can fight (after a lost
   # battle), until the druid has helped one: nothing jumps out of the grass meanwhile.
   tired: Your animals are tired. Walk to the druid's tent!
+  helpToTent: Go to the druid?
   # The same, out on the water in the boat.
   tiredSail: Your animals are tired. Sail to the druid's tent!
   # The same, walled in where no tent is a walk away, with the paraglider (no druid

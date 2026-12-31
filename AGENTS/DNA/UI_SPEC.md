@@ -66,6 +66,8 @@ The first screen, every time the page opens (except the throwaway switches, whic
 
 ## Explore mode
 
+In the 1749 fork the tired-team hint can turn into a tent button labelled “Go to the druid? OK”. It leaves the map and walking controls available. Walking closer restarts the wait, and other interactions still have priority. Check with `?party=squirrel:0&world=1` and wait eight seconds, tap OK, count the blocks and answer. A healthy team gets no offer.
+
 ```
 ┌────────────────────────────────────────────────────────┐
 │ ┌────────────┐                                         │

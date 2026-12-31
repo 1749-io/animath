@@ -46,6 +46,9 @@ import {
 	bookOf,
 	bundled,
 	canTalkToDoctor,
+	canFightIn,
+	nearestTent,
+	needsDoctor,
 	careFor,
 	castLine,
 	catchMoments,
@@ -164,6 +167,10 @@ import {
 	type Tile,
 	type WorldStay
 } from '@mathgame/engine';
+import { DOCTOR_WAY_STEPS } from '../explore/doctor-help';
+
+// An assisted trip has no client-supplied destination and never goes over the wire.
+type LocalIntent = Intent | { type: 'help-to-doctor' };
 
 /**
  * World 1's seed: the world every game was played in before worlds had
@@ -846,6 +853,14 @@ export class LocalAuthority implements Authority {
 	}
 
 	dispatch(intent: Intent): void {
+		this.dispatchLocal(intent);
+	}
+
+	visitNearestDoctor(): void {
+		this.dispatchLocal({ type: 'help-to-doctor' });
+	}
+
+	private dispatchLocal(intent: LocalIntent): void {
 		this.moments = [];
 		this.apply(intent);
 		if (!this.started) return;
@@ -854,7 +869,7 @@ export class LocalAuthority implements Authority {
 	}
 
 	/** `intent`, applied by the rules. */
-	private apply(intent: Intent): void {
+	private apply(intent: LocalIntent): void {
 		if (intent.type === 'new-game') {
 			this.startNewGame(intent);
 			return;
@@ -960,6 +975,9 @@ export class LocalAuthority implements Authority {
 				break;
 			case 'interact':
 				this.interact();
+				break;
+			case 'help-to-doctor':
+				this.helpToDoctor();
 				break;
 			case 'go-to':
 				this.goTo(intent.near);
@@ -1170,16 +1188,36 @@ export class LocalAuthority implements Authority {
 			this.emit({ type: 'go-to-refused', reason: 'no-room' });
 			return;
 		}
-		this.pos = { ...arrival.pos };
-		this.facing = arrival.facing;
+		this.placePlayer(arrival.pos, arrival.facing);
+		this.careForTeam();
+	}
+
+	/** Take a tired team to the same tent the arrow points to. Healing still costs a puzzle. */
+	private helpToDoctor(): void {
+		const realm = this.realm();
+		if (!this.party.length || !needsDoctor(this.party, realm)) return;
+		const spot = nearestTent(this.seed, this.pos, DOCTOR_WAY_STEPS, this.edits, this.gear());
+		if (!spot) return;
+		const patient = this.party.findIndex((a) => a.hp === 0 && canFightIn(a.speciesId, 'land'));
+		if (patient < 0) return;
+		this.placePlayer(spot.stand, spot.facing);
+		this.visitDoctor();
+		// A scheduled welcome to a newly unlocked land still comes first.
+		if (this.doctor?.state.phase.kind === 'choose-patient') {
+			this.applyDoctor({ type: 'pick-patient', partyIndex: patient });
+		}
+	}
+
+	private placePlayer(pos: GridPos, facing: Direction): void {
+		this.pos = { ...pos };
+		this.facing = facing;
 		this.emit({
 			type: 'player-placed',
 			playerId: this.playerId,
-			pos: { ...arrival.pos },
-			dir: arrival.facing
+			pos: { ...pos },
+			dir: facing
 		});
 		this.chartAlong([this.pos]);
-		this.careForTeam();
 	}
 
 	/**

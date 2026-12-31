@@ -1,5 +1,4 @@
 import {
-	TENT_SEARCH_STEPS,
 	gearOf,
 	nearestTent,
 	type GridPos,
@@ -18,6 +17,7 @@ import { game } from '../state/game.svelte';
 import { pause } from '../state/pause.svelte';
 import { surprise } from '../state/surprise.svelte';
 import { title } from '../state/title.svelte';
+import { DOCTOR_WAY_STEPS, DoctorHelp } from './doctor-help';
 
 /**
  * How far the way looks for a tent, in steps: twice as far as a doctor comes
@@ -27,7 +27,7 @@ import { title } from '../state/title.svelte';
  * never on how they got there. A search stops at the nearest tent, so it
  * costs as much as the way is long, not this.
  */
-export const DOCTOR_WAY_STEPS = 2 * TENT_SEARCH_STEPS;
+export { DOCTOR_WAY_STEPS };
 
 /**
  * How far, in CSS pixels, the arrow keeps from the ground a tent it points to
@@ -88,6 +88,7 @@ interface Search {
  */
 export class DoctorWay {
 	private last: Search | null = null;
+	private help = new DoctorHelp();
 
 	/**
 	 * `keepClear`: the pieces of the HUD the arrow must never go under, as laid
@@ -100,18 +101,25 @@ export class DoctorWay {
 	) {}
 
 	/** Every frame, after the world is drawn: the tent the way leads to, and the arrow to it. */
-	overlay(): void {
+	overlay(dt = 0, canHelp = false): void {
 		const tired = needsTent(game.party, game.realm);
 		if (!tired && doctorWay.noWay) doctorWay.noWay = false;
 		// A tired team, or the druid's surprise waiting (`surprise.land`): the way to a tent.
 		if (!this.showing() || (!tired && surprise.land === null)) {
+			doctorWay.offer = this.help.update(null, game.steps, 0);
 			// The search is kept, so coming back from a menu, a battle or the doctor's
 			// card is no search at all, unless the player moved meanwhile.
 			if (doctorWay.tent) doctorWay.tent = null;
 			if (doctorWay.arrow) doctorWay.arrow = null;
 			return;
 		}
-		const tent = this.find()?.tent ?? null;
+		const spot = this.find();
+		doctorWay.offer = this.help.update(
+			tired && canHelp && spot && !game.flying ? spot.steps : null,
+			game.steps,
+			dt
+		);
+		const tent = spot?.tent ?? null;
 		if (!samePos(tent, doctorWay.tent)) doctorWay.tent = tent && { x: tent.x, y: tent.y };
 		const noWay = tired && tent === null;
 		if (doctorWay.noWay !== noWay) doctorWay.noWay = noWay;

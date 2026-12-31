@@ -311,6 +311,8 @@ Two players can battle each other, just for fun. A match changes nothing: every 
 
 ### Knock-out and healing
 
+**Help for younger players in the 1749 fork.** If the team needs the druid, the player can still follow the tent arrow. After eight seconds or six steps without making progress towards a reachable tent, the game offers a lift. OK or Enter places them beside the tent, facing the druid, and starts the first tired land animal’s normal healing puzzle. A pending invitation to a new land comes first. The lift adds no steps, awards no health and spends no tokens. The normal rescue and flight rules still apply when there is no route.
+
 - An animal at 0 HP is **knocked out** and can't battle until healed.
 - **Talking to the druid**: stand on a tile next to a tent, face it and interact. Walking into a tent turns you to face it. Standing beside it without facing it is not enough.
 - The druid helps any animal below full HP, knocked out or only hurt.

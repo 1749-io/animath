@@ -27,6 +27,9 @@ import { ChestController } from './chest/controller';
 import { DoctorController } from './doctor/controller';
 import { ExploreController } from './explore/controller';
 import { DoctorWay } from './explore/doctor-way';
+import { DOCTOR_HELP_KEY } from './explore/doctor-help';
+import { tip } from './state/tip.svelte';
+import { team } from './state/team.svelte';
 import { PrizeCard } from './explore/prize-card';
 import { tipCardKey, watchTip } from './explore/tip-card';
 import { errorReports } from './error-reports';
@@ -603,9 +606,23 @@ window.addEventListener('keydown', (e) => {
 	else if (screen === 'pause') pauseController.onKey(e);
 	else if (screen === 'prize') prizeCard.onKey(e);
 	else if (screen === 'explore' && !matchController.exploreKey(e) && !tipCardKey(e)) {
-		keyboard.keydown(e);
-		// Up in the air Escape does nothing: a flight is over in three seconds.
-		if (!explore.flying) pauseController.onKey(e);
+		if (
+			hud.helpToTent &&
+			(e.key === DOCTOR_HELP_KEY || e.key === 'Enter') &&
+			!e.ctrlKey &&
+			!e.altKey &&
+			!e.metaKey &&
+			!explore.flying &&
+			tip.shown === null &&
+			team.open === null
+		) {
+			e.preventDefault();
+			if (!e.repeat) authority.visitNearestDoctor();
+		} else {
+			keyboard.keydown(e);
+			// Up in the air Escape does nothing: a flight is over in three seconds.
+			if (!explore.flying) pauseController.onKey(e);
+		}
 	}
 	keyboard.setEnabled(exploreInput());
 	noteScreen();
@@ -862,7 +879,18 @@ function frame(now: number) {
 	// Where the player is goes to the others; theirs comes back as names over their heads.
 	presenceController.update();
 	presenceController.overlay();
-	doctorWay.overlay();
+	doctorWay.overlay(
+		dt,
+		action === 'play' &&
+			exploreInput() &&
+			!explore.flying &&
+			!surprise.party &&
+			match.stage === 'none' &&
+			tip.shown === null &&
+			team.open === null &&
+			!(touch.on && touch.portrait) &&
+			!document.hidden
+	);
 	// The catch that opened a land: its party once the kid is back in the world (`surprise`).
 	const inWorld = doctorWay.showing() && !plane.show && !travel.active;
 	if (surprise.tick(dt, inWorld && prize.shown === null)) {

@@ -45,11 +45,14 @@ class DoctorWayView {
 	 * moment it is back.
 	 */
 	noWay = $state(false);
+	/** The child can ask to travel to the reachable tent. */
+	offer = $state(false);
 
 	reset(): void {
 		this.tent = null;
 		this.arrow = null;
 		this.noWay = false;
+		this.offer = false;
 	}
 }
 

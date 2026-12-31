@@ -17,6 +17,7 @@
 		type Pointer
 	} from '../input/drag';
 	import { TIP_KEY } from '../explore/tip-card';
+	import { DOCTOR_HELP_KEY } from '../explore/doctor-help';
 	import {
 		BADGES_KEY,
 		MAP_KEY,
@@ -610,7 +611,13 @@
 	<BadgeNote where="bottom" />
 	<PresenceNote where="bottom" />
 	<ChallengeButton />
-	{#if hud.message || hud.hint}
+	{#if hud.helpToTent}
+		<button type="button" class="druid-help" data-press={DOCTOR_HELP_KEY} {@attach unfocusable}>
+			<span aria-hidden="true">⛺</span>
+			<span>{t('explore.helpToTent')}</span>
+			<strong>{t('puzzle.ok')}</strong>
+		</button>
+	{:else if hud.message || hud.hint}
 		<div class="hint" transition:fade={{ duration: 400 }}>
 			{#if hud.message}
 				<div class="message" transition:fade={{ duration: 400 }}>{hud.message}</div>
@@ -837,6 +844,35 @@
 	}
 	.bottom > :global(*) {
 		pointer-events: auto;
+	}
+	.druid-help {
+		display: flex;
+		align-items: center;
+		max-width: 100%;
+		gap: 8px;
+		padding: 6px 6px 6px 10px;
+		border-radius: var(--radius);
+		background: var(--panel-cream);
+		box-shadow: var(--hud-shadow);
+		font-weight: 800;
+		font-size: 18px;
+		line-height: 1.15;
+	}
+	.druid-help span:first-child {
+		font-size: 26px;
+	}
+	.druid-help strong {
+		display: grid;
+		place-items: center;
+		min-width: 56px;
+		min-height: 48px;
+		border-radius: 12px;
+		background: var(--accent);
+		box-shadow: 0 3px var(--accent-edge);
+	}
+	.druid-help:active strong {
+		transform: translateY(2px);
+		box-shadow: none;
 	}
 	.hint {
 		max-width: 100%;
