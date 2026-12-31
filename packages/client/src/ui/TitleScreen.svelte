@@ -941,6 +941,13 @@
 		}
 	}
 	@media (max-height: 300px) {
+		/* Safari's toolbars reduce the space between the three animals. */
+		:global(.touch) .tag {
+			font-size: 15px;
+			padding-inline: 5px;
+			min-width: 44px;
+			box-sizing: border-box;
+		}
 		.starter-card {
 			padding: 4px 10px;
 		}

@@ -476,6 +476,13 @@
 	.answer.correct {
 		border-color: var(--good);
 	}
+	@media (max-width: 640px) and (max-height: 560px) {
+		/* Leave a gap between the answer box and the first column of numbers. */
+		.with-pad.pictured .answer {
+			min-width: 2.5em;
+			padding-inline: 8px;
+		}
+	}
 	.answer.wrong {
 		border-color: var(--bad);
 		animation: shake 0.4s ease-out;
