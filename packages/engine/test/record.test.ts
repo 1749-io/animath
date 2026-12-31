@@ -486,6 +486,27 @@ const LADDERS: readonly Partial<Record<PuzzleKind, string>>[] = [
 		blocks: 'd27b0f7e',
 		balance: 'e7d15a69',
 		units: '3baf28fe'
+	},
+	// 4: separate answer ranges on easy, medium and hard, with larger addends.
+	{
+		add: '8f6eb1fe',
+		sub: '50ac249a',
+		mul: 'ab7c922c',
+		div: 'aae252ce',
+		missing: 'b4ab71a3',
+		sequence: '1a2c63dd',
+		sqrt: 'bafc803c',
+		double: '7419f2a1',
+		thermometer: 'ea63120f',
+		kroner: 'baf2c1ba',
+		fraction: 'd82fdde6',
+		shape: '157a8401',
+		barchart: '20383366',
+		clock: '32d98dae',
+		numberline: 'e047f570',
+		blocks: 'e8211b12',
+		balance: 'e7d15a69',
+		units: '3baf28fe'
 	}
 ];
 

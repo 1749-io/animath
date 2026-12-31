@@ -1009,22 +1009,15 @@ describe('difficulty mapping', () => {
 		expect(unsampled).toEqual(UNSAMPLED);
 	}, 150_000);
 
-	it('any tier, any attack up to the eighth: each level is one step harder, and hard never passes the top', () => {
-		const problems: string[] = [];
+	it('keeps every tier and attack up to the eighth inside the chosen level', () => {
 		for (let tier = 1; tier <= 5; tier++) {
 			for (let n = 1; n <= 8; n++) {
-				const ladder = ATTACK_LEVELS.map((level) => puzzleDifficulty(tier, n, level));
-				const steps = ladder.slice(1).map((d, i) => d - ladder[i]!);
-				if (
-					steps.some((s) => s !== 1) ||
-					ladder.at(-1)! > MAX_DIFFICULTY ||
-					ladder[0]! < MIN_DIFFICULTY
-				) {
-					problems.push(`tier ${tier}, attack ${n}: ${ladder.join(', ')}`);
-				}
+				const label = `tier ${tier}, attack ${n}`;
+				expect([1, 2, 3, 4, 5], label).toContain(puzzleDifficulty(tier, n, 1));
+				expect([6, 7], label).toContain(puzzleDifficulty(tier, n, 2));
+				expect([8, 9, 10], label).toContain(puzzleDifficulty(tier, n, 3));
 			}
 		}
-		expect(problems).toEqual([]);
 	});
 });
 
