@@ -107,8 +107,11 @@ describe('a puzzle and its face', () => {
 			expect(puzzleFace({ kind: face.kind, prompt })).toStrictEqual(face);
 		}
 		// The doctor's sums go through the same formatter.
-		expect(tokenPuzzle(23, 5).prompt).toBe('23 + 5 = ?');
-		expect(tokenPuzzle(23, -5).prompt).toBe('23 − 5 = ?');
+		for (const change of [5, -5]) {
+			const puzzle = tokenPuzzle(23, change);
+			expect(facePrompt(puzzleFace(puzzle)!)).toBe(puzzle.prompt);
+			expect(puzzle.kind).toBe('add');
+		}
 	});
 
 	it('names each pair of units by the place it has always had, so a saved measuring puzzle reads the same', () => {

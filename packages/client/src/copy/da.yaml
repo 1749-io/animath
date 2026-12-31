@@ -1548,7 +1548,7 @@ battle:
     mul: gangetabeller
     div: deling
     missing: manglende tal
-    sequence: talmønstre
+    sequence: tæl videre
     sqrt: kvadratrødder
     double: fordobling
     half: halvering
@@ -1561,7 +1561,7 @@ battle:
     barchart: søjlediagrammer
     balance: ligevægt
     clock: klokken
-    blocks: isblokke
+    blocks: tæl isblokke
     units: enheder
   level:
     easy: let
@@ -1845,10 +1845,10 @@ doctor:
     keep: Nej, ikke nu
     yes: Ja, farvel!
     sureKeys: ← → flyt · Enter vælg · Esc tilbage
-    count: Tak skal du have! Kan du tælle dine {money.words}?
+    count: Et lille plusstykke for dine {money.words}!
     story:
-      one: Du har {count} {money.word}. Du får {amount} til. Hvor mange har du så?
-      other: Du har {count} {money.words}. Du får {amount} til. Hvor mange har du så?
+      one: Læg tallene sammen for at få {amount} {money.words}!
+      other: Læg tallene sammen for at få {amount} {money.words}!
     wentHomeOne: Farvel, {animal.name}! {animal.the} har det meget bedre nu.
     wentHomeFew: Farvel, {names.name}! De har det meget bedre nu.
     wentHomeMany: Farvel til alle {many}! De har det meget bedre nu.
@@ -1872,10 +1872,10 @@ doctor:
       other: Du mangler {count} {money.words}.
     keys: ↑ ↓ flyt · ← → faner · Enter køb · Esc farvel
     touch: Tryk på en ting for at købe den
-    count: Godt valg! Kan du tælle dine {money.words}?
+    count: Godt valg! Lad os lægge sammen.
     story:
-      one: Du har {count} {money.word}. {item.the} koster {price}. Hvor mange har du tilbage?
-      other: Du har {count} {money.words}. {item.the} koster {price}. Hvor mange har du tilbage?
+      one: Løs opgaven for at købe {item.the} for {price} {money.words}.
+      other: Løs opgaven for at købe {item.the} for {price} {money.words}.
     bought:
       one: Værsgo, her er {item.your}! Du har {count} {money.word} tilbage.
       other: Værsgo, her er {item.your}! Du har {count} {money.words} tilbage.

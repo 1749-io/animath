@@ -732,21 +732,21 @@ describe('helping animals home', () => {
 		expect(doctor.screen).toBe('puzzle');
 		expect(doctor.trade).toEqual({ kind: 'home', ids: ['a', 'b'], reward: 4 });
 		expect(doctor.balance).toBe(5);
-		expect(doctor.puzzle?.prompt).toBe('5 + 4 = ?');
+		expect(doctor.puzzle?.prompt).toBe('1 + 4 = ?');
 		expect(doctor.line).toEqual({ say: 'homeCount' });
 
 		t.press('h', '8', 'Enter');
 		t.run(1.3);
 		expect(doctor.screen).toBe('puzzle');
 		expect(doctor.line).toEqual({ say: 'tryAgain' });
-		expect(doctor.puzzle?.prompt).toBe('5 + 4 = ?');
+		expect(doctor.puzzle?.prompt).toBe('1 + 4 = ?');
 		expect(doctor.input).toBe('');
 		// The same sum again: its hint stays up.
 		expect(doctor.hinted).toBe(true);
 		expect(t.saved()).toEqual({ tokens: 5, items: [], party: ['a', 'b', 'c'] });
 
 		t.cues.length = 0;
-		t.press('9', 'Enter');
+		t.press('5', 'Enter');
 		t.run(0.85);
 		expect(doctor.leaving).toEqual(['a', 'b']);
 		expect(doctor.line).toMatchObject({ say: 'wentHome', animals: [{ id: 'a' }, { id: 'b' }] });
@@ -966,8 +966,8 @@ describe('helping a whole kind home', () => {
 			type: 'doctor',
 			intent: { type: 'hand-over', ids: ['f1', 'f3', 's'] }
 		});
-		expect(doctor.puzzle?.prompt).toBe('3 + 14 = ?');
-		t.press('1', '7', 'Enter');
+		expect(doctor.puzzle?.prompt).toBe('1 + 2 = ?');
+		t.press('3', 'Enter');
 		t.run(0.85 + 1.6 + 1.7);
 		expect(doctor.screen).toBe('list');
 		expect(t.saved()).toEqual({ tokens: 17, items: [], party: ['f2'] });
@@ -975,7 +975,7 @@ describe('helping a whole kind home', () => {
 		expect(shown()).toEqual(['f2', 'send', 'bye']);
 	});
 
-	it('forty foxes at once: the running total, the sum of the real numbers, and "No, not now" lit first under a mash', () => {
+	it('forty foxes at once keep the full reward, a small sum and the safe default under a mash', () => {
 		const party = [...many('fox', 40, 'f'), { id: 's', speciesId: 'squirrel', hp: 20 }];
 		for (const { name, gaps } of everyMash(3)) {
 			const t = setup(party, { tokens: 23 });
@@ -1001,10 +1001,10 @@ describe('helping a whole kind home', () => {
 			}
 			expect(doctor.screen, name).toBe('confirm');
 			expect(t.doctorSent(), name).toEqual([]);
-			// A deliberate Yes, after the quiet moment: the sum of the real numbers.
+			// A deliberate Yes asks a small sum, even for a large reward.
 			t.run(PICK_QUIET_SECONDS);
 			t.press('Enter');
-			expect(doctor.puzzle?.prompt, name).toBe('23 + 240 = ?');
+			expect(doctor.puzzle?.prompt, name).toBe('1 + 2 = ?');
 			expect(doctor.trade, name).toMatchObject({ kind: 'home', reward: 240 });
 		}
 	});
@@ -1126,12 +1126,12 @@ describe('the shop', () => {
 		return t;
 	};
 
-	it('sells the paraglider, the dearest tool, for 34: the sum of the tokens left buys it', () => {
+	it('sells the paraglider for 34 after a small sum', () => {
 		const t = shop(40);
 		t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'); // the paraglider, 34
 		expect(doctor.trade).toEqual({ kind: 'buy', itemId: 'glider', price: 34 });
-		expect(doctor.puzzle?.prompt).toBe('40 − 34 = ?');
-		t.press('6', 'Enter');
+		expect(doctor.puzzle?.prompt).toBe('2 + 2 = ?');
+		t.press('4', 'Enter');
 		t.run(0.85);
 		expect(doctor.items).toEqual(['glider']);
 		expect(t.saved()).toMatchObject({ tokens: 6, items: ['glider'] });
@@ -1147,7 +1147,7 @@ describe('the shop', () => {
 		expect(t.doctorSent()).toEqual([]);
 	});
 
-	it('buying asks the tokens left; a wrong answer asks it again; the right one buys it', () => {
+	it('buying asks a small sum, retries it after a miss and charges the full price on success', () => {
 		const t = shop(23);
 		t.press('Enter'); // the axe, 8
 		expect(t.doctorSent().at(-1)).toEqual({
@@ -1156,16 +1156,16 @@ describe('the shop', () => {
 		});
 		expect(doctor.screen).toBe('puzzle');
 		expect(doctor.trade).toEqual({ kind: 'buy', itemId: 'axe', price: 8 });
-		expect(doctor.puzzle?.prompt).toBe('23 − 8 = ?');
+		expect(doctor.puzzle?.prompt).toBe('1 + 4 = ?');
 		expect(doctor.line).toEqual({ say: 'shopCount' });
 		t.press('1', '6', 'Enter');
 		t.run(1.3);
 		expect(doctor.line).toEqual({ say: 'tryAgain' });
-		expect(doctor.puzzle?.prompt).toBe('23 − 8 = ?');
+		expect(doctor.puzzle?.prompt).toBe('1 + 4 = ?');
 		expect(t.saved()).toMatchObject({ tokens: 23, items: [] });
 
 		t.cues.length = 0;
-		t.press('1', '5', 'Enter');
+		t.press('5', 'Enter');
 		t.run(0.85);
 		expect(doctor.tokens).toBe(15);
 		expect(doctor.items).toEqual(['axe']);
@@ -1186,7 +1186,7 @@ describe('the shop', () => {
 	it('Escape in the sum, or a tap on Back, puts it away and buys nothing', () => {
 		const t = shop(30);
 		t.press('ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter'); // the boat, 21
-		expect(doctor.puzzle?.prompt).toBe('30 − 21 = ?');
+		expect(doctor.puzzle?.prompt).toBe('1 + 2 = ?');
 		t.press('9', 'Escape');
 		expect(doctor.screen).toBe('list');
 		expect(doctor.tab).toBe('shop');

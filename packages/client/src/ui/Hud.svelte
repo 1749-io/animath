@@ -575,15 +575,17 @@
      right and y up the screen, counted from the world's spawn. -->
 <div class="corner" class:over-fly={flies}>
 	<div class="asks" data-keep-clear>
-		<button
-			type="button"
-			class="ask"
-			data-press={IDEAS_KEY}
-			aria-label={t('ideas.button')}
-			{@attach unfocusable}
-		>
-			<IdeaIcon size={28} />
-		</button>
+		{#if import.meta.env.VITE_LOCAL_ONLY !== 'true'}
+			<button
+				type="button"
+				class="ask"
+				data-press={IDEAS_KEY}
+				aria-label={t('ideas.button')}
+				{@attach unfocusable}
+			>
+				<IdeaIcon size={28} />
+			</button>
+		{/if}
 		<button
 			type="button"
 			class="ask tip-ask"

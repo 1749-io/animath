@@ -94,8 +94,8 @@ describe('the land registry', () => {
 		expect(arctic.look).toBe('warm-hat');
 	});
 
-	it("The Arctic's animals ask a plain sum first and its own kinds after, each kind by two animals of every tier or more (units from tier 2)", () => {
-		const sums = new Set(['add', 'sub']);
+	it("The Arctic's animals start with counting and adding, with all three topics at every tier", () => {
+		const sums = new Set(['add', 'blocks']);
 		const own = getLand('arctic').travelKinds;
 		const askers = new Map<string, Set<string>>();
 		const bad: string[] = [];
@@ -113,8 +113,6 @@ describe('the land registry', () => {
 		}
 		for (const kind of own)
 			for (const tier of [1, 2, 3, 4, 5]) {
-				// Units start at difficulty 3, past what a small animal's attacks mostly ask.
-				if (kind === 'units' && tier === 1) continue;
 				const n = askers.get(`${kind} tier ${tier}`)?.size ?? 0;
 				if (n < 2) bad.push(`${kind} at tier ${tier}: ${n} animals`);
 			}

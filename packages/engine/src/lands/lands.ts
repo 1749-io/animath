@@ -1,6 +1,6 @@
 import { ITEMS, type ItemId } from '../items/catalog.js';
 import { STARTERS } from '../party/starters.js';
-import { generatePuzzle } from '../puzzles/registry.js';
+import { RECEPTION_KINDS, receptionPuzzle } from '../puzzles/reception.js';
 import type { Puzzle, PuzzleKind } from '../puzzles/types.js';
 import type { Rng } from '../rng.js';
 import { FIRST_LAND, LAND_IDS, isLandId, type LandId } from './ids.js';
@@ -198,7 +198,7 @@ export const LANDS: readonly LandSpec[] = [
 		// The map costs what the pickaxe does: a second step of the ladder, in reach early.
 		shop: { axe: 8, pickaxe: 13, map: 13, boat: 21, glider: 34, harness: 34 },
 		currency: 'tokens',
-		travelKinds: ['add', 'sub'],
+		travelKinds: RECEPTION_KINDS,
 		look: 'bare'
 	},
 	{
@@ -222,19 +222,8 @@ export const LANDS: readonly LandSpec[] = [
 			sled: 89
 		},
 		currency: 'ice-dollars',
-		// The Arctic's own kinds (#191 step 2): a taste of what waits there. Named one by one,
-		// since a picture kind or a worded kind may be another land's.
-		travelKinds: [
-			'thermometer',
-			'kroner',
-			'fraction',
-			'shape',
-			'barchart',
-			'clock',
-			'balance',
-			'units',
-			'blocks'
-		],
+		// The same early maths when flying in either direction.
+		travelKinds: RECEPTION_KINDS,
 		look: 'warm-hat'
 	}
 ];
@@ -398,9 +387,9 @@ const FARE_REDRAWS = 8;
  */
 export function farePuzzle(rng: Rng, to: LandId, avoid?: string): Puzzle {
 	const kinds = getLand(to).travelKinds;
-	let puzzle = generatePuzzle(rng, FARE_DIFFICULTY, kinds);
+	let puzzle = receptionPuzzle(rng, FARE_DIFFICULTY, kinds);
 	for (let i = 0; i < FARE_REDRAWS && puzzle.prompt === avoid; i++) {
-		puzzle = generatePuzzle(rng, FARE_DIFFICULTY, kinds);
+		puzzle = receptionPuzzle(rng, FARE_DIFFICULTY, kinds);
 	}
 	return puzzle;
 }

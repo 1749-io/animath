@@ -1,4 +1,5 @@
 import { hasItem } from '../items/catalog.js';
+import { attackKinds } from '../puzzles/reception.js';
 import type { AnimalSpec, Biome, Realm } from './types.js';
 
 /**
@@ -9,7 +10,7 @@ import type { AnimalSpec, Biome, Realm } from './types.js';
  * Where each one lives — its biomes, its realms and the ground it favours —
  * is [[PRODUCT]] §4 "Wild encounters", with a reason for each.
  */
-export const ANIMALS: readonly AnimalSpec[] = [
+const CATALOG: readonly AnimalSpec[] = [
 	{
 		id: 'squirrel',
 		tier: 1,
@@ -1550,6 +1551,12 @@ export const ANIMALS: readonly AnimalSpec[] = [
 		]
 	}
 ];
+
+// Map only the maths. The attack descriptions, hit previews and quests all read this list.
+export const ANIMALS: readonly AnimalSpec[] = CATALOG.map((animal) => ({
+	...animal,
+	attacks: animal.attacks.map((attack, index) => ({ ...attack, kinds: attackKinds(index) }))
+}));
 
 const BY_ID = new Map(ANIMALS.map((a) => [a.id, a]));
 

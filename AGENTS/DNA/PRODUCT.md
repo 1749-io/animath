@@ -402,6 +402,10 @@ The human asked for more festivals in the calendar's manner, Fastelavn (the Dani
 
 ### Puzzles
 
+**1749 fork for ages four and up.** The live game uses `packages/engine/src/puzzles/reception.ts` for every attack, escape, chest, crossing, healing question and trade. Count visible blocks, add two positive numbers or find the next number when counting up by one. Answers start within five and grow to ten. Trading uses a small addition up to five, with the game applying the full reward or price. The original list below describes the wider generator library. It remains available for development and for reading older records. The new questions use ladder version 3.
+
+The GitHub Pages build runs the existing single-player client with browser saves. `VITE_LOCAL_ONLY=true` disables server features for this build. The Pages workflow publishes from `main` at `/animath/`.
+
 - Kinds: addition, subtraction, multiplication, division, missing operand ("7 + ? = 12"), next number in a sequence, square root, doubling and halving ("Double 8 = ?", "Half of 14 = ?"), the number line ("What number does the arrow point to?"), and the Arctic's nine (below). Every answer is a whole number (below 0 on a thermometer), or a clock's time of day.
 - Difficulty is a 1–10 scalar. Each kind declares the range it supports; each attack declares the kinds it can ask; the engine picks a kind that fits.
 - **Every operand comes from a band with a floor and a ceiling** (in the sums' kinds; doubling and halving, the number line and the Arctic's kinds climb their own ladders, below), so a harder attack never asks an easier question: a difficulty-3 attack cannot ask "4 + 1". In adding, taking away and sequences both ends of every band climb with difficulty (neither ever falls); adding and taking away always show a bigger number than any puzzle of the same kind two difficulties down, and a sequence is never one that two difficulties down could ask. Times tables, sharing, missing numbers and square roots climb by skill instead, as the Arctic's kinds do (below).

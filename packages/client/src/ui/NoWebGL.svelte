@@ -5,7 +5,13 @@
 <!-- Instead of the game: this browser cannot draw its world (`boot.ts`). -->
 <div class="no-webgl">
 	<div class="card" role="alert">
-		<img class="face" src="/favicon.svg" alt="" width="88" height="88" />
+		<img
+			class="face"
+			src={import.meta.env.BASE_URL + 'favicon.svg'}
+			alt=""
+			width="88"
+			height="88"
+		/>
 		<h1 class="title">{t('app.noWebGL.title')}</h1>
 		<p class="ask">{t('app.noWebGL.ask')}</p>
 		<p class="grown-ups">{t('app.noWebGL.grownUps')}</p>

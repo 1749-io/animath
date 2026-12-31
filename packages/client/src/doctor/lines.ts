@@ -132,7 +132,7 @@ export function doctorWords(line: DoctorLine): string {
 				? t('doctor.shop.introEmpty')
 				: t('doctor.shop.intro', { money: moneyWords() });
 		case 'shopCount':
-			return t('doctor.shop.count', { money: moneyWords() });
+			return t('doctor.shop.count');
 		case 'bought':
 			return t('doctor.shop.bought', {
 				item: itemWords(line.itemId),

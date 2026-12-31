@@ -1698,7 +1698,7 @@ battle:
     mul: times tables
     div: sharing
     missing: missing numbers
-    sequence: number patterns
+    sequence: counting on
     sqrt: square roots
     double: doubling
     half: halving
@@ -1711,7 +1711,7 @@ battle:
     barchart: bar charts
     balance: balancing
     clock: telling the time
-    blocks: ice blocks
+    blocks: counting blocks
     units: units
   # An attack's three levels: the level picker's buttons, and the word on each attack's tile.
   level:
@@ -2136,10 +2136,10 @@ doctor:
     yes: Yes, bye bye!
     sureKeys: ← → choose · Enter pick · Esc back
     # The token sum for a hand-over: the druid's line, then the story round the sum.
-    count: Thank you! Can you count your {money.words}?
+    count: One little sum for your {money.words}!
     story:
-      one: You have {count} {money.word}. You get {amount} more. How many will you have?
-      other: You have {count} {money.words}. You get {amount} more. How many will you have?
+      one: Add these numbers to earn {amount} {money.words}!
+      other: Add these numbers to earn {amount} {money.words}!
     # After the right answer: the animals leave, then the tokens come.
     wentHomeOne: Bye bye, {animal.name}! It feels much better now.
     wentHomeFew: Bye bye, {names.name}! They feel much better now.
@@ -2171,10 +2171,10 @@ doctor:
     keys: ↑ ↓ choose · ← → tabs · Enter buy · Esc bye
     touch: Tap a thing to buy it
     # The token sum for a purchase: the druid's line, then the story round the sum.
-    count: Good choice! Can you count your {money.words}?
+    count: Good choice! Let's add.
     story:
-      one: You have {count} {money.word}. {item.the} costs {price}. How many will you have left?
-      other: You have {count} {money.words}. {item.the} costs {price}. How many will you have left?
+      one: Solve this to buy {item.the} for {price} {money.words}.
+      other: Solve this to buy {item.the} for {price} {money.words}.
     # After the right answer.
     bought:
       one: Here is {item.your}! You have {count} {money.word} left.

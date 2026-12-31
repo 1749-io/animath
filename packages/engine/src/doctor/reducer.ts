@@ -13,7 +13,8 @@ import {
 } from '../lands/lands.js';
 import { healingDifficulty } from '../puzzles/difficulty.js';
 import { puzzleTopic } from '../puzzles/record.js';
-import { checkAnswer, generatePuzzle } from '../puzzles/registry.js';
+import { checkAnswer } from '../puzzles/registry.js';
+import { receptionPuzzle } from '../puzzles/reception.js';
 import type { Puzzle, PuzzleKind } from '../puzzles/types.js';
 import { Rng, hashInts } from '../rng.js';
 import {
@@ -61,12 +62,12 @@ import type {
  *   costs nothing: the HP stays as it was and a different puzzle takes its
  *   place, as many times as it takes.
  * - Hand animals over (any of them, tired ones too, but never so many that
- *   no animal that isn't tired and can fight on land stays): the doctor asks the tokens you will have, `tokens + reward`.
+ *   no animal that isn't tired and can fight on land stays): the doctor asks a small addition.
  *   Right, and they go home to the wild, made better, and the tokens are
  *   yours. Wrong, and the same sum is asked again.
  * - Buy an item the shop sells, not owned yet, with enough tokens (its price in
  * the land's money, `priceIn`): the doctor
- *   asks the tokens you will have left, `tokens − price`. Right, and it is
+ *   asks for a small addition before charging the full price. Right, and it is
  *   yours. Wrong, and the same sum is asked again.
  * - Ask about an animal (`revealChoices`: one of the land not caught yet,
  *   never met if any is left): the doctor picks it and asks one puzzle at its
@@ -347,7 +348,7 @@ function answer(state: DoctorState, seed: number, input: string): DoctorStep {
 		return reject(state, 'no-puzzle');
 	}
 	const correct = checkAnswer(phase.puzzle, input);
-	// A token sum's numbers are the kid's own tokens, not a step of a ladder: no difficulty.
+	// A trade is a repeatable sum outside the adaptive difficulty ladder.
 	const tokenSum = phase.kind === 'handing-over' || phase.kind === 'buying';
 	const judged: DoctorEvent = {
 		type: 'answer-judged',
@@ -611,9 +612,9 @@ function healingPuzzle(rng: Rng, speciesId: string, avoid?: string): Puzzle {
 	const spec = getAnimal(speciesId);
 	const kinds = [...new Set<PuzzleKind>(spec.attacks.flatMap((a) => a.kinds))];
 	const difficulty = healingDifficulty(spec.tier);
-	let puzzle = generatePuzzle(rng, difficulty, kinds);
+	let puzzle = receptionPuzzle(rng, difficulty, kinds);
 	for (let i = 0; i < REDRAWS && puzzle.prompt === avoid; i++) {
-		puzzle = generatePuzzle(rng, difficulty, kinds);
+		puzzle = receptionPuzzle(rng, difficulty, kinds);
 	}
 	return puzzle;
 }

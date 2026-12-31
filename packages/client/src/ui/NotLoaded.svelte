@@ -20,7 +20,13 @@
 
 <div class="not-loaded">
 	<div class="card" role="alert">
-		<img class="face" src="/favicon.svg" alt="" width="88" height="88" />
+		<img
+			class="face"
+			src={import.meta.env.BASE_URL + 'favicon.svg'}
+			alt=""
+			width="88"
+			height="88"
+		/>
 		<h1 class="title">{t('app.notLoaded.title')}</h1>
 		<button type="button" class="again" onclick={retry}>
 			{t('app.notLoaded.retry')}
