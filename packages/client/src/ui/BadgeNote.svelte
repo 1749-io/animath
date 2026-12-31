@@ -113,4 +113,17 @@
 			display: flex;
 		}
 	}
+	@media (max-width: 690px) and (max-height: 560px) {
+		.bottom {
+			gap: 6px;
+			padding: 5px 8px;
+		}
+		.new {
+			font-size: 14px;
+		}
+		.name,
+		.found {
+			font-size: 17px;
+		}
+	}
 </style>

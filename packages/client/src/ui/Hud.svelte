@@ -1159,4 +1159,39 @@
 			right: 0;
 		}
 	}
+	@media (max-width: 900px) and (max-height: 354px) {
+		:global(.touch) .bottom {
+			max-width: calc(100% - 2 * (164px + max(var(--safe-left), var(--safe-right))));
+			bottom: calc(8px + var(--safe-bottom));
+			gap: 6px;
+		}
+		:global(.touch) .party {
+			top: calc(8px + var(--safe-top));
+			left: calc(8px + var(--safe-left));
+			max-height: calc(100% - 168px - var(--safe-top) - var(--safe-bottom));
+		}
+		.belongings {
+			top: calc(8px + var(--safe-top));
+			right: calc(8px + var(--safe-right));
+		}
+		:global(.touch) .corner {
+			bottom: calc(106px + var(--safe-bottom));
+			gap: 4px;
+		}
+		:global(.touch) .corner.over-fly {
+			right: calc(84px + var(--safe-right));
+			bottom: calc(142px + var(--safe-bottom));
+		}
+		:global(.touch) .corner.over-fly .asks {
+			top: calc(100% + 4px);
+		}
+		.coords {
+			padding: 2px 6px;
+			font-size: 14px;
+		}
+		.hint {
+			padding: 5px 10px;
+			font-size: 15px;
+		}
+	}
 </style>

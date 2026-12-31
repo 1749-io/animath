@@ -898,4 +898,63 @@
 			margin: 4px 8px 0;
 		}
 	}
+	@media (max-height: 560px) {
+		.title-screen {
+			padding: calc(8px + var(--safe-top)) calc(16px + var(--safe-right))
+				calc(8px + var(--safe-bottom)) calc(16px + var(--safe-left));
+		}
+		.logo {
+			font-size: clamp(40px, 15vh, 60px);
+		}
+		.menu-card {
+			padding: 8px 10px;
+		}
+		.row {
+			font-size: 18px;
+			min-height: var(--tap);
+			padding-right: 6px;
+			gap: 4px;
+		}
+		.choice {
+			padding-inline: 9px;
+		}
+		.starter-card {
+			width: min(640px, calc(100% - 24px - var(--safe-left) - var(--safe-right)));
+		}
+		.shade {
+			padding: calc(8px + var(--safe-top)) calc(12px + var(--safe-right))
+				calc(8px + var(--safe-bottom)) calc(12px + var(--safe-left));
+		}
+		.player-card {
+			padding: 10px 16px;
+		}
+		.player-card .heading {
+			font-size: 21px;
+			margin-bottom: 0;
+		}
+		.player-card .name-box {
+			font-size: 20px;
+			padding: 4px;
+		}
+		.player-card .card-buttons {
+			margin-top: 6px;
+		}
+	}
+	@media (max-height: 300px) {
+		.starter-card {
+			padding: 4px 10px;
+		}
+		.starter-card .heading {
+			font-size: 18px;
+		}
+		.starter-card .card-buttons {
+			margin-top: 4px;
+		}
+		.loves {
+			font-size: 14px;
+		}
+		.pick-title {
+			font-size: 20px;
+		}
+	}
 </style>

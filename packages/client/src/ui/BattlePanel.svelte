@@ -1321,4 +1321,52 @@
 			min-width: 96px;
 		}
 	}
+	@media (max-height: 354px) {
+		.status {
+			width: 178px;
+		}
+		.status.opponent {
+			top: calc(5px + var(--safe-top));
+			left: calc(8px + var(--safe-left));
+		}
+		.status.player {
+			bottom: calc(var(--battle-panel) + 5px);
+			right: calc(8px + var(--safe-right));
+		}
+		.battle-line {
+			padding: 3px 8px;
+			font-size: 14px;
+			top: calc(4px + var(--safe-top));
+			right: calc(8px + var(--safe-right));
+			max-width: calc(100% - 210px - var(--safe-left) - var(--safe-right));
+			line-height: 1.16;
+		}
+		.panel {
+			padding: 0 calc(8px + var(--safe-right)) calc(6px + var(--safe-bottom))
+				calc(8px + var(--safe-left));
+		}
+		.puzzle {
+			padding: 5px 8px;
+		}
+		.moves {
+			padding-left: 4px;
+		}
+		.footer.choosing .pill-button.go.big {
+			min-width: 100px;
+		}
+	}
+	@media (max-width: 960px) and (max-height: 288px) {
+		.status.player {
+			top: calc(5px + var(--safe-top));
+			bottom: auto;
+		}
+		.status {
+			width: 148px;
+		}
+		.battle-line {
+			right: 50%;
+			transform: translateX(50%);
+			max-width: calc(100% - 334px - var(--safe-left) - var(--safe-right));
+		}
+	}
 </style>
