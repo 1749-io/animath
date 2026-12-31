@@ -3,6 +3,8 @@ import {
 	MAX_DIFFICULTY,
 	MIN_DIFFICULTY,
 	PICTURE_KINDS,
+	RECEPTION_KINDS,
+	receptionPuzzle,
 	isPictureKind,
 	Rng,
 	answerForm,
@@ -49,7 +51,10 @@ class PreviewView {
 	/** A new puzzle of the kind and difficulty on screen. */
 	next(): void {
 		const rng = new Rng(this.seed + this.drawn++);
-		this.puzzle = generatePuzzle(rng, this.difficulty, [this.kind]);
+		const generate = RECEPTION_KINDS.some((kind) => kind === this.kind)
+			? receptionPuzzle
+			: generatePuzzle;
+		this.puzzle = generate(rng, this.difficulty, [this.kind]);
 		this.input = '';
 		this.judged = null;
 		this.hinted = false;

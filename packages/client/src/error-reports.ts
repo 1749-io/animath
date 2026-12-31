@@ -358,6 +358,7 @@ export function thrownBy(event: ErrorEventLike): { thrown: unknown; where: strin
 
 /** Sends a report, and forgets it: no cookie, and a request that outlives the page. */
 export function postReport(report: ErrorReport): void {
+	if (import.meta.env.VITE_LOCAL_ONLY === 'true') return;
 	fetch('/api/client-errors', {
 		method: 'POST',
 		credentials: 'omit',

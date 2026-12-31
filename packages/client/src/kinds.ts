@@ -82,7 +82,7 @@ export function kindGlyph(topic: PuzzleTopic): string {
 		case 'missing':
 			return '?';
 		case 'sequence':
-			return '2 4 6';
+			return '1 2 3';
 		case 'sqrt':
 			return '√';
 		// Doubling and halving: what is done to the number, as a sign.

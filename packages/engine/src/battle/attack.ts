@@ -6,7 +6,8 @@ import {
 } from '../animals/types.js';
 import { puzzleDifficulty } from '../puzzles/difficulty.js';
 import { bonusOf, type TopicBonus } from '../puzzles/record.js';
-import { generatePuzzle, puzzleTopics } from '../puzzles/registry.js';
+import { puzzleTopics } from '../puzzles/registry.js';
+import { receptionPuzzle } from '../puzzles/reception.js';
 import type { Puzzle } from '../puzzles/types.js';
 import type { Rng } from '../rng.js';
 import { attackDamage } from './damage.js';
@@ -32,7 +33,7 @@ export function attackRefusal(
 /**
  * The puzzle `spec`'s attack `attackIndex` asks at `level`: at the difficulty
  * of the attacker's tier, attack and level (`puzzleDifficulty`), of a kind the
- * attack can ask. Draws from `rng` exactly as `generatePuzzle` does.
+ * attack can ask. Draws from `rng` exactly as `receptionPuzzle` does.
  */
 export function attackPuzzle(
 	rng: Rng,
@@ -42,7 +43,7 @@ export function attackPuzzle(
 ): Puzzle {
 	const attack = spec.attacks[attackIndex - 1];
 	if (!attack) throw new Error(`${spec.id} has no attack ${attackIndex}`);
-	return generatePuzzle(rng, puzzleDifficulty(spec.tier, attackIndex, level), attack.kinds);
+	return receptionPuzzle(rng, puzzleDifficulty(spec.tier, attackIndex, level), attack.kinds);
 }
 
 /**

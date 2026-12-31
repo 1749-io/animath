@@ -84,7 +84,10 @@ import App from './ui/App.svelte';
 // it logs in to an account once. The tab keeps it for its own next starts until it is settled;
 // a throwaway page drops it.
 const tabStore = browserStore('session');
-const welcomeToken = takeWelcomeToken({ session: tabStore, throwaway: flags.throwaway });
+// The Pages build keeps the normal guest save, with no account or presence server.
+const localOnly = import.meta.env.VITE_LOCAL_ONLY === 'true';
+const noServer = flags.throwaway || localOnly;
+const welcomeToken = takeWelcomeToken({ session: tabStore, throwaway: noServer });
 
 const canvas = document.getElementById('game') as HTMLCanvasElement;
 const uiRoot = document.getElementById('ui') as HTMLElement;
@@ -142,7 +145,7 @@ const zoo = flags.zoo
 const store = browserStore();
 // The account this page plays: the one this browser is logged in to, else none (a guest).
 // A throwaway game is nobody's.
-const current = flags.throwaway ? null : currentAccount(store);
+const current = noServer ? null : currentAccount(store);
 account.name = current?.name ?? null;
 
 /**
@@ -222,7 +225,7 @@ const presenceController: PresenceController = new PresenceController({
 	renderer,
 	store: browserStore(),
 	session: browserStore('session'),
-	throwaway: flags.throwaway,
+	throwaway: noServer,
 	ownClearings: () => authority.ownClearings,
 	owedChests: () => authority.owedChests,
 	behind: () => autosave.behind !== null,
@@ -273,7 +276,7 @@ const accountController = new AccountController({
 });
 // A page that plays no account asks which accounts this browser is the own of, so the
 // login card for one of them asks no password (only `/ready` reads no cookie either).
-if (!flags.throwaway && account.name === null) void accountController.learnHome();
+if (!noServer && account.name === null) void accountController.learnHome();
 
 const pauseController = new PauseController(authority, {
 	travel: (world) => travelController.go(world),
@@ -297,7 +300,8 @@ function heardReady(ready: boolean): void {
 	settleGate();
 }
 // A throwaway game offers no account, so it never asks.
-const readyWatch = flags.throwaway ? null : new ReadyWatch(heardReady);
+const readyWatch = noServer ? null : new ReadyWatch(heardReady);
+if (localOnly) account.readyHeard = true;
 readyWatch?.start();
 
 /**
@@ -623,7 +627,7 @@ document.addEventListener('visibilitychange', () => {
  */
 let accountSwitched = false;
 function checkAccount(): void {
-	if (flags.throwaway || accountSwitched) return;
+	if (noServer || accountSwitched) return;
 	if ((currentAccount(store)?.name ?? null) === account.name) return;
 	accountSwitched = true;
 	autosave.fallBehind();
@@ -637,7 +641,7 @@ window.addEventListener('storage', (e) => {
 // no page: the tab keeps the token (out of the address) and starts again, which opens its card.
 // The game is saved as the page goes, as at any reload.
 window.addEventListener('hashchange', () => {
-	if (flags.throwaway || !welcomeFrom(location.href)?.token) return;
+	if (noServer || !welcomeFrom(location.href)?.token) return;
 	takeWelcomeToken({ session: tabStore });
 	reloading = true;
 	location.reload();

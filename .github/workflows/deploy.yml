@@ -53,6 +53,8 @@ concurrency:
 
 jobs:
   check:
+    # This fork uses GitHub Pages only.
+    if: github.repository != '1749-io/animath'
     runs-on: ubuntu-latest
     outputs:
       deploy: ${{ steps.decide.outputs.deploy }}

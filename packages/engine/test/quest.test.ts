@@ -12,7 +12,6 @@ import {
 	applyDoctorIntent,
 	startDoctorVisit,
 	drawSkin,
-	generatePuzzle,
 	getAnimal,
 	getLand,
 	getSkin,
@@ -29,6 +28,7 @@ import {
 	type PuzzleTopic,
 	type Quest
 } from '../src/index';
+import { attackPuzzle } from '../src/battle/attack.js';
 
 /**
  * The druid's quests ([[PRODUCT]] §4 "The druid's quests"): what he offers can
@@ -110,7 +110,7 @@ describe('the kind a quest asks for', () => {
 			// Asked for real, in the puzzles the attack draws.
 			const rng = new Rng(luck);
 			const met = Array.from({ length: 400 }, () => {
-				return puzzleTopic(generatePuzzle(rng, difficulty, spec.attacks[index - 1]!.kinds));
+				return puzzleTopic(attackPuzzle(rng, spec, index, way.level));
 			});
 			expect(met).toContain(offer.topic);
 		}
@@ -239,20 +239,18 @@ describe('the rules giving way', () => {
 	it('keeps to what the kid can reach, and off the last kind, when every kind in reach is hard', () => {
 		const hard = record({
 			add: [12, 2],
-			sub: [20, 2],
-			missing: [30, 2],
-			sequence: [40, 2],
-			numberline: [52, 2]
+			blocks: [20, 2],
+			sequence: [40, 2]
 		});
 		for (let seed = 0; seed < 20; seed++) {
-			expect(questTopic(team('rabbit'), hard, 'add', new Rng(seed))).toBe('sub');
+			expect(questTopic(team('rabbit'), hard, 'add', new Rng(seed))).toBe('blocks');
 		}
 	});
 
 	it('names the easiest way that asks a kind often, so a stronger animal takes no kind away', () => {
-		const fox = questWay(team('fox'), 'nordland', 'mul')!;
+		const fox = questWay(team('fox'), 'nordland', 'add')!;
 		expect(fox.share).toBeGreaterThanOrEqual(0.3);
-		const both = questWay(team('fox', 'deer'), 'nordland', 'mul')!;
+		const both = questWay(team('fox', 'deer'), 'nordland', 'add')!;
 		expect(both).toEqual(fox);
 	});
 });

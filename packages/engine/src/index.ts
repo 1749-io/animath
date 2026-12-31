@@ -27,6 +27,7 @@ export {
 	getGenerator,
 	puzzleTopics
 } from './puzzles/registry.js';
+export { RECEPTION_KINDS, receptionPuzzle } from './puzzles/reception.js';
 export { healingDifficulty, puzzleDifficulty } from './puzzles/difficulty.js';
 export { countSolved } from './puzzles/solved.js';
 export {

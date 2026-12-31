@@ -9,6 +9,7 @@ import { applyMatchIntent, startMatch } from '../src/match/reducer.js';
 import type { MatchEvent, MatchSide } from '../src/match/types.js';
 import { puzzleDifficulty } from '../src/puzzles/difficulty.js';
 import { puzzleFace } from '../src/puzzles/face.js';
+import { receptionKind, receptionPuzzle } from '../src/puzzles/reception.js';
 import { applyDoctorIntent, startDoctorVisit } from '../src/doctor/reducer.js';
 import {
 	LADDER_VERSION,
@@ -401,7 +402,9 @@ function ladderPrint(kind: PuzzleKind): string {
 	const lines = [`${g.minDifficulty}..${g.maxDifficulty}`];
 	for (let d = g.minDifficulty; d <= g.maxDifficulty; d++) {
 		for (let i = 0; i < 25; i++) {
-			const puzzle = g.generate(new Rng(hashInts(4242, d, i)), d);
+			const rng = new Rng(hashInts(4242, d, i));
+			const puzzle =
+				receptionKind(kind) === kind ? receptionPuzzle(rng, d, [kind]) : g.generate(rng, d);
 			lines.push(`${d} ${puzzle.prompt} = ${puzzle.answer}`);
 		}
 	}
@@ -462,6 +465,27 @@ const LADDERS: readonly Partial<Record<PuzzleKind, string>>[] = [
 		balance: 'e7d15a69',
 		units: '3baf28fe',
 		blocks: '9a254a68'
+	},
+	// 3: Reception questions in play, with older formats retained for saved records.
+	{
+		add: '021ee52c',
+		sub: '50ac249a',
+		mul: 'ab7c922c',
+		div: 'aae252ce',
+		missing: 'b4ab71a3',
+		sequence: 'e09bfc00',
+		sqrt: 'bafc803c',
+		double: '7419f2a1',
+		thermometer: 'ea63120f',
+		kroner: 'baf2c1ba',
+		fraction: 'd82fdde6',
+		shape: '157a8401',
+		barchart: '20383366',
+		clock: '32d98dae',
+		numberline: 'e047f570',
+		blocks: 'd27b0f7e',
+		balance: 'e7d15a69',
+		units: '3baf28fe'
 	}
 ];
 

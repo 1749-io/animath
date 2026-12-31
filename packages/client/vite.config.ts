@@ -131,9 +131,13 @@ const ERROR_REPORTS_TARGET = 'es2017';
  * source map would not match it any more, and is left out.
  */
 function errorReportsFirst(): Plugin {
+	let base = '/';
 	return {
 		name: 'animath:error-reports-first',
 		apply: 'build',
+		configResolved(config) {
+			base = config.base;
+		},
 		async generateBundle(_options, bundle) {
 			for (const file of Object.values(bundle)) {
 				if (file.type !== 'chunk' || !file.facadeModuleId?.endsWith(ERROR_REPORTS)) continue;
@@ -158,7 +162,7 @@ function errorReportsFirst(): Plugin {
 				return [
 					{
 						tag: 'script',
-						attrs: { type: 'module', crossorigin: true, src: `/${chunk.fileName}` },
+						attrs: { type: 'module', crossorigin: true, src: base + chunk.fileName },
 						injectTo: 'head-prepend'
 					}
 				];

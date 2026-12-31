@@ -1098,19 +1098,16 @@ describe('what an attack says it asks', () => {
 		expect(problems).toEqual([]);
 	});
 
-	it('the hard Scurry Kick names times tables', () => {
+	it('Scurry Kick offers addition and counting on even on hard', () => {
 		const squirrel = ANIMALS.find((a) => a.id === 'squirrel')!;
 		const kick = squirrel.attacks.find((a) => a.id === 'scurry-kick')!;
 		expect(puzzleTopics(kick.kinds, puzzleDifficulty(squirrel.tier, 2, 3))).toEqual([
 			'add',
-			'sub',
-			'missing',
-			'mul'
+			'sequence'
 		]);
 		expect(puzzleTopics(kick.kinds, puzzleDifficulty(squirrel.tier, 2, 1))).toEqual([
 			'add',
-			'sub',
-			'missing'
+			'sequence'
 		]);
 	});
 });

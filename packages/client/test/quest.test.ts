@@ -269,14 +269,14 @@ describe('counting for a quest', () => {
 
 	it("counts the kid's own right answers in a friendly match, and not the friend's", () => {
 		const party = [full('squirrel', 0)];
-		const s = session({ party, quest: quest({ topic: 'sub' }) });
+		const s = session({ party, quest: quest({ topic: 'add' }) });
 		let state = startMatch({ a: party, b: [full('squirrel', 1)] }, 7);
 		const right = { a: 0, b: 0 };
 		for (let i = 0; i < 60 && state.phase.kind !== 'ended'; i++) {
 			const { phase } = state;
 			if (phase.kind === 'choose-animal') break;
 			const solving = phase.kind === 'solving';
-			if (solving && puzzleTopic(phase.puzzle) === 'sub') right[phase.side]++;
+			if (solving && puzzleTopic(phase.puzzle) === 'add') right[phase.side]++;
 			const step = applyMatchIntent(
 				state,
 				phase.side,

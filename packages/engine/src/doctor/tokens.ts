@@ -1,17 +1,14 @@
 import { getAnimal } from '../animals/catalog.js';
 import type { AnimalInstance } from '../animals/types.js';
-import { facePrompt } from '../puzzles/face.js';
-import { ADD_BAND } from '../puzzles/generators/arithmetic.js';
+import { receptionPuzzle } from '../puzzles/reception.js';
+import { Rng, hashInts } from '../rng.js';
 import type { Puzzle } from '../puzzles/types.js';
 
 /**
  * Tokens: what the doctor gives for animals helped home, and what the shop
  * takes ([[PRODUCT]] §4 "Tokens and the druid's shop").
  *
- * Every token that changes hands is a sum the kid works out: the balance
- * before, and what comes in or goes out. The engine makes it from the real
- * numbers and judges the answer; the client words the story round it
- * ("You have 23 tokens. The axe costs 8. How many will you have left?").
+ * The game works out the real balance after the child solves a small addition.
  */
 
 /**
@@ -33,12 +30,8 @@ export function homeTokens(animals: readonly AnimalInstance[]): number {
 }
 
 /**
- * The sum a token transaction asks: `balance + change` when tokens come in,
- * `balance − |change|` when they go out, from the real numbers. `change` is
- * never 0, and never takes the balance below 0. Its difficulty is the
- * addition band of its bigger number (the scale the kid meets in battle), so
- * a saved visit's puzzle has one: the numbers are what they are, so the
- * record counts it under its topic alone, at no difficulty.
+ * A repeatable addition to five. Its answer only approves the transaction.
+ * The reducer uses the original reward or price for the actual balance.
  */
 export function tokenPuzzle(balance: number, change: number): Puzzle {
 	if (!Number.isSafeInteger(balance) || balance < 0) {
@@ -47,21 +40,5 @@ export function tokenPuzzle(balance: number, change: number): Puzzle {
 	if (!Number.isSafeInteger(change) || change === 0 || balance + change < 0) {
 		throw new Error(`tokenPuzzle: cannot change ${balance} tokens by ${change}`);
 	}
-	const answer = balance + change;
-	const biggest = Math.max(balance, Math.abs(change));
-	const band = ADD_BAND.findIndex(([, hi]) => biggest <= hi);
-	const difficulty = band === -1 ? ADD_BAND.length : band + 1;
-	return change > 0
-		? {
-				kind: 'add',
-				difficulty,
-				prompt: facePrompt({ kind: 'add', numbers: [balance, change] }),
-				answer
-			}
-		: {
-				kind: 'sub',
-				difficulty,
-				prompt: facePrompt({ kind: 'sub', numbers: [balance, -change] }),
-				answer
-			};
+	return receptionPuzzle(new Rng(hashInts(balance, change)), 1, ['add']);
 }

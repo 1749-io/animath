@@ -556,7 +556,7 @@ describe('tokens', () => {
 		expect(homeTokens([])).toBe(0);
 	});
 
-	it('a token sum is the real numbers: the balance, plus what comes in or less what goes out', () => {
+	it('a valid trade always asks a repeatable addition within five, even for large balances', () => {
 		for (let balance = 0; balance <= 120; balance++) {
 			for (const change of [1, 2, 6, 30, 91, -1, -8, -13, -21]) {
 				if (balance + change < 0) {
@@ -564,21 +564,15 @@ describe('tokens', () => {
 					continue;
 				}
 				const p = tokenPuzzle(balance, change);
-				const sign = change > 0 ? '+' : '−';
-				expect(p).toMatchObject({
-					kind: change > 0 ? 'add' : 'sub',
-					prompt: `${balance} ${sign} ${Math.abs(change)} = ?`,
-					answer: balance + change
-				});
-				expect(checkAnswer(p, String(balance + change))).toBe(true);
-				expect(p.difficulty).toBeGreaterThanOrEqual(1);
-				expect(p.difficulty).toBeLessThanOrEqual(10);
+				expect(p).toEqual(tokenPuzzle(balance, change));
+				expect(p.kind).toBe('add');
+				const parts = /^([1-4]) \+ ([1-4]) = \?$/.exec(p.prompt)!;
+				const sum = Number(parts[1]) + Number(parts[2]);
+				expect(sum).toBeLessThanOrEqual(5);
+				expect(checkAnswer(p, String(sum))).toBe(true);
+				expect(p.difficulty).toBe(1);
 			}
 		}
-		// The difficulty is the addition band of the bigger number, the scale a kid meets in battle.
-		expect(tokenPuzzle(0, 5).difficulty).toBe(1);
-		expect(tokenPuzzle(23, -8).difficulty).toBe(4);
-		expect(tokenPuzzle(150, 30).difficulty).toBe(6);
 		for (const [balance, change] of [
 			[0, 0],
 			[3, -4],
@@ -690,7 +684,7 @@ function trading(state: DoctorState) {
 }
 
 describe('helping animals home', () => {
-	it('asks the tokens you will have: the balance plus what they bring, tired animals included', () => {
+	it('asks a small sum and keeps the full reward, tired animals included', () => {
 		const party = partyOf(['squirrel', 0], ['fox', 12], ['rabbit'], ['bear']);
 		const start = startDoctorVisit(party, { tokens: 12 });
 		const s = apply(start, { type: 'hand-over', ids: ['bear-3', 'squirrel-0'] }, 4);
@@ -702,7 +696,7 @@ describe('helping animals home', () => {
 			reward: 2 + 30,
 			puzzle: tokenPuzzle(12, 32)
 		});
-		expect(phase.puzzle.prompt).toBe('12 + 32 = ?');
+		expect(phase.puzzle.prompt).toBe('1 + 2 = ?');
 		expect(s.events).toEqual([
 			{ type: 'hand-over-shown', ids: ['squirrel-0', 'bear-3'], reward: 32, puzzle: phase.puzzle }
 		]);
@@ -736,13 +730,13 @@ describe('helping animals home', () => {
 			expect(s.state.tokens).toBe(5);
 			state = s.state;
 		}
-		const s = apply(state, { type: 'answer', input: '13' }, 2);
+		const s = apply(state, { type: 'answer', input: answerText(puzzle) }, 2);
 		expect(s.events).toEqual([
 			{
 				type: 'answer-judged',
-				input: '13',
+				input: answerText(puzzle),
 				correct: true,
-				answer: 13,
+				answer: puzzle.answer,
 				topic: 'add',
 				kind: 'add'
 			},
@@ -936,7 +930,7 @@ describe('helping a whole kind home', () => {
 });
 
 describe('buying', () => {
-	it('asks the tokens you will have left, and only sells what the shop has, once, to a kid who can pay', () => {
+	it('asks a small addition and only sells what the shop has, once, to a kid who can pay', () => {
 		const party = partyOf(['fox']);
 		const reason = (state: DoctorState, itemId: string) => {
 			const s = apply(state, { type: 'buy', itemId }, 1);
@@ -958,19 +952,19 @@ describe('buying', () => {
 		const s = apply(rich, { type: 'buy', itemId: 'axe' }, 1);
 		const phase = trading(s.state);
 		expect(phase).toEqual({ kind: 'buying', itemId: 'axe', price: 8, puzzle: tokenPuzzle(21, -8) });
-		expect(phase.puzzle.prompt).toBe('21 − 8 = ?');
+		expect(phase.puzzle.prompt).toBe('1 + 1 = ?');
 		expect(s.events).toEqual([
 			{ type: 'purchase-shown', itemId: 'axe', price: 8, puzzle: phase.puzzle }
 		]);
-		// A token sum is the kid's own tokens, not a step of a ladder: judged with no difficulty.
-		const paid = apply(s.state, { type: 'answer', input: '13' }, 1);
+		// Trades still count separately from the difficulty ladder.
+		const paid = apply(s.state, { type: 'answer', input: '2' }, 1);
 		expect(paid.events[0]).toStrictEqual({
 			type: 'answer-judged',
-			input: '13',
+			input: '2',
 			correct: true,
-			answer: 13,
-			topic: 'sub',
-			kind: 'sub'
+			answer: 2,
+			topic: 'add',
+			kind: 'add'
 		});
 	});
 
@@ -1019,15 +1013,15 @@ describe('buying', () => {
 					3
 				).state;
 				const { puzzle } = trading(state);
-				expect(puzzle.answer).toBe(extra);
+				expect(puzzle.answer).toBeLessThanOrEqual(5);
 				for (const wrong of WRONG_INPUTS) {
-					const s = apply(state, { type: 'answer', input: wrong(extra) }, 3);
+					const s = apply(state, { type: 'answer', input: wrong(puzzle.answer) }, 3);
 					expect(trading(s.state)).toEqual(trading(state));
 					expect(s.state.tokens).toBe(balance);
 					expect(s.state.items).toEqual([]);
 					state = s.state;
 				}
-				const s = apply(state, { type: 'answer', input: String(extra) }, 3);
+				const s = apply(state, { type: 'answer', input: answerText(puzzle) }, 3);
 				expect(s.events.at(-1)).toEqual({
 					type: 'bought',
 					itemId: item.id,

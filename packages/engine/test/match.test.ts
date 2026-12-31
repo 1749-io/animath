@@ -1002,7 +1002,7 @@ describe('replay', () => {
 			first: 'b',
 			intents: 42,
 			puzzles: 18,
-			firstPuzzles: ['90 ÷ 6 = ?', '18 − 9 = ?', 'numberline(700, 10, 10, 5, 4, 0)'],
+			firstPuzzles: ['1 + 1 = ?', 'blocks(0, 4, 1, 1)', '3, 4, 5, 6, ?'],
 			end: { kind: 'ended', winner: 'a', reason: 'all-tired' },
 			turn: 20
 		});

@@ -171,9 +171,8 @@ describe("The Arctic's money", () => {
 		language.set('da');
 		expect(t('hud.tokens', { count: 21, money: moneyWords() })).toBe('21 iskroner');
 		expect(t('hud.tokens', { count: 1, money: moneyWords() })).toBe('1 iskrone');
-		expect(t('doctor.shop.count', { money: moneyWords() })).toBe(
-			'Godt valg! Kan du tælle dine iskroner?'
-		);
+		expect(doctorWords({ say: 'shopCount' })).toBe('Godt valg! Lad os lægge sammen.');
+		expect(doctorWords({ say: 'tokensGiven', amount: 6, tokens: 27 })).toContain('27 iskroner');
 		language.set('en');
 		expect(t('hud.tokens', { count: 21, money: moneyWords('nordland') })).toBe('21 tokens');
 	});

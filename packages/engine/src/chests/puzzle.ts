@@ -2,7 +2,8 @@ import { getAnimal } from '../animals/catalog.js';
 import type { LandId } from '../lands/ids.js';
 import { getLand } from '../lands/lands.js';
 import type { PuzzleRecord } from '../puzzles/record.js';
-import { generatePuzzle, getGenerator } from '../puzzles/registry.js';
+import { getGenerator } from '../puzzles/registry.js';
+import { receptionPuzzle } from '../puzzles/reception.js';
 import {
 	ALL_PUZZLE_KINDS,
 	MAX_DIFFICULTY,
@@ -118,5 +119,5 @@ export function drawChestPuzzle(seed: number, record: PuzzleRecord, land: LandId
 
 /** The puzzle itself: the same one every time. */
 export function chestPuzzle({ kind, difficulty, seed }: ChestPuzzle): Puzzle {
-	return generatePuzzle(new Rng(seed).fork(), difficulty, [kind]);
+	return receptionPuzzle(new Rng(seed).fork(), difficulty, [kind]);
 }
